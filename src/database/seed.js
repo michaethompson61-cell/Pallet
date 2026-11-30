@@ -32,9 +32,8 @@ export function seedCategories(db) {
   db.transaction(() => divisions.forEach((division, index) => insert.run({ ...division, sortOrder: index })))();
 }
 
-export function seedMockData(db) {
+function seedLots(db, lots) {
   const divisions = readJson('divisions.json');
-  const lots = readJson('lots.json');
 
   const insertDivision = db.prepare(
     'INSERT OR IGNORE INTO divisions (slug, name, blurb, icon, sort_order) VALUES (@slug, @name, @blurb, @icon, @sortOrder)',
@@ -99,13 +98,29 @@ export function seedMockData(db) {
   seedAll();
 }
 
-export function seedIfEmpty(db) {
+export function seedMockData(db) {
+  seedLots(db, readJson('lots.json'));
+}
+
+export function seedPublishedCatalog(db) {
+  seedLots(db, readJson('publishedLots.json'));
+}
+
+function seedIfEmptyWith(db, seed) {
   const { total } = db.prepare('SELECT COUNT(*) AS total FROM lots').get();
 
   if (total === 0) {
-    seedMockData(db);
+    seed(db);
     return true;
   }
 
   return false;
+}
+
+export function seedIfEmpty(db) {
+  return seedIfEmptyWith(db, seedMockData);
+}
+
+export function seedPublishedCatalogIfEmpty(db) {
+  return seedIfEmptyWith(db, seedPublishedCatalog);
 }

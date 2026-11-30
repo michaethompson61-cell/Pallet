@@ -46,7 +46,7 @@ const schema = z.object({
   RATE_LIMIT_PER_15_MIN: z.coerce.number().int().min(10).max(100_000_000).default(600),
   // Where photos uploaded in the Controller's Room are stored. Keep it on persistent storage (it holds your pallet photos).
   UPLOAD_DIR: z.string().default('storage/uploads'),
-  // Loads src/data/*.json when the catalog is empty. On by default except in production, so fake lots never go live by accident.
+  // Loads mock data in development; production uses the checked-in published catalog instead.
   SEED_MOCK_DATA: z
     .enum(['true', 'false'])
     .optional()
