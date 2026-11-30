@@ -1,0 +1,8 @@
+<% if (cflash) { %>
+  <% const tones = {
+    success: 'bg-savings-green-bg text-savings-green border-savings-green/30',
+    error: 'bg-error-container text-on-error-container border-error/30',
+    info: 'bg-surface-container text-primary border-secondary/30',
+  }; %>
+  <div class="mb-6 p-4 rounded border font-label-md text-label-md font-semibold <%= tones[cflash.tone] || tones.info %>" role="status" data-flash><%= cflash.message %></div>
+<% } %>

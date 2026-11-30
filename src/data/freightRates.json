@@ -1,0 +1,48 @@
+{
+  "originZip": "28043",
+  "transit": "1-2 Business Days",
+  "carriers": [
+    "R+L Carriers",
+    "Estes",
+    "TForce"
+  ],
+  "palletOptions": [
+    {
+      "value": 1,
+      "label": "1 Pallet (approx 650 lbs)",
+      "rate": 145
+    },
+    {
+      "value": 2,
+      "label": "2 Pallets (approx 1,300 lbs)",
+      "rate": 260
+    },
+    {
+      "value": 4,
+      "label": "4 Pallets (Half Truck / 2,600 lbs)",
+      "rate": 480
+    },
+    {
+      "value": 24,
+      "label": "Full Truckload (24 Pallets / FTL)",
+      "rate": 1850
+    }
+  ],
+  "accessOptions": [
+    {
+      "value": "commercial",
+      "label": "Commercial Loading Dock (Free)",
+      "fee": 0
+    },
+    {
+      "value": "liftgate",
+      "label": "Liftgate Service Required (+$50)",
+      "fee": 50
+    },
+    {
+      "value": "residential",
+      "label": "Residential / Limited Access (+$75)",
+      "fee": 75
+    }
+  ]
+}

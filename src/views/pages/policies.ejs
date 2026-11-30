@@ -1,0 +1,30 @@
+<section class="<%= ui.page %>">
+  <%- include('../partials/pageHeader', { heading: 'Freight Policies', intro: 'How pallets leave the Forest City depot: by carrier freight.' }) %>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-desktop">
+    <div class="<%= ui.panel %> p-6 space-y-4 md:col-span-2">
+      <h2 class="font-headline-md text-headline-md text-primary font-bold">Freight</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant">
+        We contract with R+L Carriers, Estes, and TForce. Rates below are from the Forest City depot (NC 28043) to a commercial dock; transit is typically 1-2 business days.
+      </p>
+      <ul class="divide-y divide-border-grid/60 font-body-md text-body-md">
+        <% for (const option of palletOptions) { %>
+          <li class="py-2 flex justify-between"><span><%= option.label %></span><strong class="text-primary">From <%= formatMoney(option.rate * 100) %></strong></li>
+        <% } %>
+      </ul>
+      <ul class="font-body-sm text-body-sm text-on-surface-variant list-disc pl-5">
+        <% for (const option of accessOptions.filter((entry) => entry.fee > 0)) { %>
+          <li><%= option.label %></li>
+        <% } %>
+      </ul>
+    </div>
+
+    <div class="<%= ui.panel %> p-6 space-y-3 md:col-span-2">
+      <h2 class="font-headline-md text-headline-md text-primary font-bold">Reservations & Fees</h2>
+      <p class="font-body-md text-body-md text-on-surface-variant">
+        Pallets stay reserved for <%= site.reservationMinutes %> minutes after you add them to your order. There are zero buyer premiums: unlike auction sites that add 15-20% in hidden fees, the stated wholesale price is what you pay.
+      </p>
+      <a href="<%= site.phoneHref %>" class="<%= ui.btnNavy %>"><span aria-hidden="true" class="material-symbols-outlined text-base">call</span> Speak with the Wholesale Desk</a>
+    </div>
+  </div>
+</section>

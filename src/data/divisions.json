@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "tools-hardware",
+    "name": "Tools & Hardware",
+    "blurb": "DeWalt, Milwaukee, Bosch",
+    "icon": "home_repair_service"
+  },
+  {
+    "slug": "small-appliances",
+    "name": "Small Appliances",
+    "blurb": "Ninja, Keurig, Instant Pot",
+    "icon": "microwave"
+  },
+  {
+    "slug": "target-overstock",
+    "name": "Target Overstock",
+    "blurb": "Clean shelf pulls & boxed",
+    "icon": "store"
+  },
+  {
+    "slug": "consumer-tech",
+    "name": "Consumer Tech",
+    "blurb": "Audio, TVs, gaming gear",
+    "icon": "devices"
+  },
+  {
+    "slug": "truckloads",
+    "name": "53ft Truckloads",
+    "blurb": "24 - 26 Pallet bulk loads",
+    "icon": "local_shipping"
+  },
+  {
+    "slug": "mystery-gaylords",
+    "name": "Mystery Gaylords",
+    "blurb": "High-piece raw returns",
+    "icon": "inventory_2"
+  }
+]

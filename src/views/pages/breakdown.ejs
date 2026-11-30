@@ -1,0 +1,125 @@
+<%
+  const money = (cents) => formatMoney(cents);
+  const hasItems = lines.length > 0;
+  const photos = lot.gallery;
+%>
+<section class="<%= ui.page %>" data-lot-page>
+  <a href="<%= lot.url %>" class="inline-flex items-center gap-1 text-secondary font-label-md text-label-md font-bold hover:underline mb-6">
+    <span aria-hidden="true" class="material-symbols-outlined text-base">arrow_back</span> Back to <%= lot.badgeLabel %>
+  </a>
+
+  <h1 class="font-headline-lg text-headline-lg text-primary font-bold">Every item &amp; price: <%= lot.badgeLabel %></h1>
+  <p class="font-body-md text-body-md text-on-surface-variant mb-8"><%= lot.title %></p>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-desktop mb-10">
+    <div class="space-y-3" data-gallery>
+      <div class="relative bg-surface-subtle border border-border-grid rounded overflow-hidden aspect-[4/3]">
+        <img alt="<%= lot.shortTitle %>" class="w-full h-full object-cover" src="<%= imageUrl(photos[0], 1600) %>" data-gallery-main data-fallback="/images/placeholder.svg" />
+        <a href="<%= imageUrl(photos[0], 3840) %>" target="_blank" rel="noopener noreferrer" class="absolute bottom-2 right-2 bg-black/75 text-white text-[11px] px-2 py-1 rounded flex items-center gap-1 font-label-sm hover:bg-black" data-gallery-full>
+          <span aria-hidden="true" class="material-symbols-outlined text-[14px]">open_in_full</span> View full size
+        </a>
+      </div>
+      <% if (photos.length > 1) { %>
+        <div class="grid grid-cols-4 gap-3">
+          <% photos.forEach((photo, index) => { %>
+            <button type="button" class="border-2 rounded overflow-hidden aspect-[4/3] bg-surface-subtle <%= index === 0 ? 'border-secondary' : 'border-border-grid hover:border-secondary' %>" data-gallery-thumb data-large="<%= imageUrl(photo, 1600) %>" data-full="<%= imageUrl(photo, 3840) %>" aria-label="Show photo <%= index + 1 %>">
+              <img alt="" class="w-full h-full object-cover" src="<%= imageUrl(photo, 400) %>" loading="lazy" data-fallback="/images/placeholder.svg" />
+            </button>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+
+    <div class="<%= ui.panel %> p-6 space-y-4">
+      <h2 class="font-headline-md text-headline-md text-primary font-bold">How this price is worked out</h2>
+      <dl class="divide-y divide-border-grid/60 font-body-md text-body-md">
+        <% if (hasItems) { %>
+          <div class="flex justify-between py-2"><dt class="text-on-surface-variant">Different items on this pallet</dt><dd class="font-semibold"><%= distinctItems %></dd></div>
+          <div class="flex justify-between py-2"><dt class="text-on-surface-variant">Total units</dt><dd class="font-semibold"><%= totalUnits.toLocaleString('en-US') %></dd></div>
+          <div class="flex justify-between py-2"><dt class="text-on-surface-variant">Retail value of the items (unit MSRP &times; quantity, added up)</dt><dd class="font-semibold"><%= retail %></dd></div>
+        <% } %>
+        <% if (lot.hasMsrp) { %><div class="flex justify-between py-2"><dt class="text-on-surface-variant">Listed retail MSRP for the lot</dt><dd class="font-semibold"><%= lot.msrp %></dd></div><% } %>
+        <div class="flex justify-between py-2"><dt class="text-on-surface-variant">Your price for the pallet</dt><dd class="font-black text-primary text-lg"><%= lot.hasPrice ? lot.price : 'Not set yet' %></dd></div>
+        <% if (lot.perUnit) { %><div class="flex justify-between py-2"><dt class="text-on-surface-variant">Average price per unit</dt><dd class="font-semibold"><%= lot.perUnit %></dd></div><% } %>
+        <% if (discountPercent !== null) { %>
+          <div class="flex justify-between py-2"><dt class="text-on-surface-variant">Discount off the item retail value</dt><dd class="font-semibold text-savings-green"><%= discountPercent %>%</dd></div>
+        <% } %>
+      </dl>
+      <% if (priceAboveRetail) { %>
+        <p class="font-body-sm text-body-sm text-liquidation-amber">The price is higher than the item retail value added up from the manifest, so no discount is shown.</p>
+      <% } %>
+      <p class="font-body-sm text-body-sm text-on-surface-variant <%= hasItems && lot.hasPrice ? '' : 'hidden' %>">
+        Each item's share of the pallet price is its retail value divided by the retail value of the whole pallet, multiplied by the pallet price.
+        The shares add up to exactly the pallet price.
+      </p>
+    </div>
+  </div>
+
+  <div class="<%= ui.panel %> overflow-hidden">
+    <div class="bg-surface-subtle border-b border-border-grid p-4 flex flex-wrap items-center justify-between gap-3">
+      <h2 class="font-headline-md text-headline-md text-primary font-bold">Items on this pallet</h2>
+      <a class="<%= ui.downloadLink %> <%= hasItems ? '' : 'hidden' %>" href="<%= '/manifests/lots/' + encodeURIComponent(lot.lotNumber) + '/csv' %>">
+        <span aria-hidden="true" class="material-symbols-outlined text-base">file_download</span> Download (.CSV)
+      </a>
+    </div>
+
+    <% if (!hasItems) { %>
+      <p class="p-6 font-body-md text-body-md text-on-surface-variant">This pallet does not have an itemized manifest yet. Ask Jeff on the phone for the full item list.</p>
+    <% } else { %>
+      <div class="p-4 overflow-x-auto font-body-sm text-body-sm">
+        <table class="w-full text-left border-collapse min-w-[760px]">
+          <thead>
+            <tr class="<%= ui.tableHeadRow %>">
+              <th class="py-2">Item</th>
+              <th class="py-2">Condition</th>
+              <th class="py-2 text-right">Qty</th>
+              <th class="py-2 text-right">Unit MSRP</th>
+              <th class="py-2 text-right">Retail value</th>
+              <% if (lot.hasPrice) { %><th class="py-2 text-right">Share of price</th><th class="py-2 text-right">Price per unit</th><% } %>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-border-grid/50">
+            <% for (const line of lines) { %>
+              <% const tone = ['Overstock', 'Shelf Pull'].includes(line.condition) ? 'green' : 'amber'; %>
+              <tr class="align-middle">
+                <td class="py-3">
+                  <div class="flex items-center gap-3">
+                    <% if (line.image) { %>
+                      <img src="<%= imageUrl(line.image, 240) %>" alt="" width="64" height="64" loading="lazy" class="w-16 h-16 object-cover rounded border border-border-grid shrink-0" data-fallback="/images/placeholder.svg" />
+                    <% } else { %>
+                      <span class="w-16 h-16 rounded border border-dashed border-border-grid shrink-0 flex items-center justify-center text-[10px] text-on-surface-variant text-center">No photo</span>
+                    <% } %>
+                    <div>
+                      <p class="font-semibold text-primary"><%= line.description %></p>
+                      <p class="font-mono text-xs text-on-surface-variant">UPC <%= line.upc %></p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3"><span class="<%= conditionToneClasses[tone] %> text-[10px] px-1.5 py-0.5 rounded font-bold"><%= line.condition %></span></td>
+                <td class="py-3 text-right font-semibold"><%= line.qty.toLocaleString('en-US') %></td>
+                <td class="py-3 text-right"><%= money(line.msrpCents) %></td>
+                <td class="py-3 text-right"><%= money(line.lineRetailCents) %></td>
+                <% if (lot.hasPrice) { %>
+                  <td class="py-3 text-right font-semibold"><%= money(line.shareCents) %></td>
+                  <td class="py-3 text-right font-black text-primary"><%= money(line.unitShareCents) %></td>
+                <% } %>
+              </tr>
+            <% } %>
+          </tbody>
+          <tfoot>
+            <tr class="border-t-2 border-border-grid font-semibold">
+              <td class="py-3" colspan="2">Total</td>
+              <td class="py-3 text-right"><%= totalUnits.toLocaleString('en-US') %></td>
+              <td class="py-3"></td>
+              <td class="py-3 text-right"><%= retail %></td>
+              <% if (lot.hasPrice) { %>
+                <td class="py-3 text-right"><%= lot.price %></td>
+                <td class="py-3 text-right"><%= lot.perUnit ? `${lot.perUnit} avg` : '' %></td>
+              <% } %>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    <% } %>
+  </div>
+</section>

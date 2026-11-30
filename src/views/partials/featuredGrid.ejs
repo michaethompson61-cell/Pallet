@@ -1,0 +1,8 @@
+<% if (lots.length === 0) { %>
+  <p class="col-span-full p-6 text-center bg-surface-subtle border border-border-grid rounded font-body-md text-body-md text-on-surface-variant">
+    No lots match this filter right now. Check back after the next truck arrives.
+  </p>
+<% } %>
+<% for (const lot of lots) { %>
+  <%- include('lotCard', { lot }) %>
+<% } %>

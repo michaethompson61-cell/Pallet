@@ -1,0 +1,37 @@
+<section class="<%= ui.page %>">
+  <%- include('../partials/pageHeader', { heading: 'Welcome, ' + user.full_name.split(' ')[0], intro: user.business_name }) %>
+
+  <div class="<%= ui.twoPanels %>">
+    <div class="<%= ui.panel %> p-6 space-y-3">
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Business Profile</h2>
+      <dl class="space-y-2 font-body-sm text-body-sm">
+        <div><dt class="text-on-surface-variant">Contact</dt><dd class="font-semibold"><%= user.full_name %></dd></div>
+        <div><dt class="text-on-surface-variant">Email</dt><dd class="font-semibold break-all"><%= user.email %></dd></div>
+        <div><dt class="text-on-surface-variant">Phone</dt><dd class="font-semibold"><%= user.phone %></dd></div>
+      </dl>
+      <a href="/reseller-account/edit" class="<%= ui.btnNavy %> w-full">Edit Account</a>
+      <form method="post" action="/reseller-account/logout">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <button type="submit" class="<%= ui.btnOutline %> w-full">Sign Out</button>
+      </form>
+    </div>
+
+    <div class="<%= ui.panel %> p-6 space-y-3">
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Recent Orders</h2>
+      <% if (orders.length === 0) { %>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">No orders yet. Reserved pallets will show up here.</p>
+        <a href="/pallet-lots" class="<%= ui.btnGold %> w-full">Browse Live Pallets</a>
+      <% } else { %>
+        <ul class="divide-y divide-border-grid/60">
+          <% for (const order of orders) { %>
+            <li class="py-2 flex items-center justify-between gap-3 font-body-sm text-body-sm">
+              <a href="/orders/<%= order.order_number %>" class="text-secondary font-bold hover:underline"><%= order.order_number %></a>
+              <span class="text-on-surface-variant capitalize"><%= order.status %></span>
+              <span class="font-semibold"><%= order.total %></span>
+            </li>
+          <% } %>
+        </ul>
+      <% } %>
+    </div>
+  </div>
+</section>

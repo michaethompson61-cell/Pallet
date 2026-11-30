@@ -1,0 +1,26 @@
+<h1 class="font-headline-lg text-headline-lg text-primary font-bold mb-6">Users <span class="text-on-surface-variant font-body-md text-body-md">(<%= pagination.total %>)</span></h1>
+<form method="get" action="<%= base %>/users" class="<%= ui.panel %> p-4 mb-6 flex flex-wrap gap-3 items-end">
+  <div class="grow max-w-md"><label class="<%= ui.label %>" for="u-q">Search</label><input id="u-q" name="q" value="<%= filters.q %>" class="<%= ui.input %>" placeholder="Name, business or email" /></div>
+  <button class="<%= ui.btnNavy %>" type="submit">Search</button><a href="<%= base %>/users" class="<%= ui.btnOutline %>">Reset</a>
+</form>
+<%- include('../partials/bulk', { kind: 'users', label: 'account', total: pagination.total, pageCount: rows.length, filters }) %>
+<div class="<%= ui.panel %> overflow-x-auto">
+  <table class="w-full text-left font-body-sm text-body-sm">
+    <thead class="bg-surface-subtle text-on-surface-variant font-label-sm text-label-sm uppercase"><tr><th class="px-3 py-2 w-8"><input type="checkbox" data-bulk-all aria-label="Select all on this page" /></th><th class="px-3 py-2">Buyer</th><th class="px-3 py-2">Email</th><th class="px-3 py-2">Phone</th><th class="px-3 py-2">Orders</th><th class="px-3 py-2">Joined</th><th class="px-3 py-2"></th></tr></thead>
+    <tbody>
+      <% if (rows.length === 0) { %><tr><td colspan="7" class="px-3 py-6 text-center text-on-surface-variant">No users match.</td></tr><% } %>
+      <% for (const u of rows) { %>
+        <tr class="border-t border-border-grid">
+          <td class="px-3 py-2"><input type="checkbox" name="ids" value="<%= u.id %>" form="bulk-form" data-bulk-row aria-label="Select" <%= isDeleted(u) ? 'disabled' : '' %> /></td>
+          <td class="px-3 py-2"><strong><%= u.full_name %></strong><div class="text-on-surface-variant"><%= u.business_name %></div></td>
+          <td class="px-3 py-2 break-all"><% if (isDeleted(u)) { %><span class="<%= chip('grey') %>">deleted</span><% } else { %><%= u.email %><% } %></td>
+          <td class="px-3 py-2"><%= u.phone %></td>
+          <td class="px-3 py-2"><%= u.orders %></td>
+          <td class="px-3 py-2 whitespace-nowrap"><%= when(u.created_at) %></td>
+          <td class="px-3 py-2 text-right"><a href="<%= base %>/users/<%= u.id %>" class="<%= ui.btnOutline %> !px-3 !py-1.5"><%= isDeleted(u) ? 'View' : 'Edit' %></a></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/pager') %>

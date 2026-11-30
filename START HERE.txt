@@ -1,0 +1,30 @@
+JEFF'S MEGA STORE - READY TO RUN (141 pallets already loaded)
+==============================================================
+
+1. Unzip this folder.
+2. Open a terminal in it and run:      npm install
+3. Then run:                           npm start
+4. Open http://localhost:3000
+
+Your pallets, photos and categories are already in the "storage" folder. Do not delete "storage".
+
+Controller's Room (owner only, not linked anywhere on the site)
+  Address: http://localhost:3000/ followed by the CONTROLLER_PATH written in the file ".env"
+  Password: the CONTROLLER_PASSWORD written in the file ".env"
+  There you can: edit any pallet and add the missing details (retail value, condition, location),
+  manage categories, see orders, and select and delete many records at once.
+
+What the pallets show right now
+  Lot number, photos, title, category, 40 units and the $550 price (all from your file).
+  Retail value, condition and location are not shown, because they were not in your file.
+  Add them in the Controller's Room > Pallets whenever you like.
+
+Order emails
+  Open Controller's Room > Settings > Order emails and enter the sending Gmail address and its
+  App Password (not the normal password). The page tells you straight away if it works.
+
+If you already run the old website
+  This package REPLACES the old data (the old sample pallets and any test accounts or orders).
+  To keep your existing orders and accounts, do not copy the "storage" folder over the old one.
+  Instead use Controller's Room > Pallets > Import from a folder with "Pallets_ready.zip" and tick
+  "Replace all pallets".

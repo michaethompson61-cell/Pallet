@@ -1,0 +1,57 @@
+<h1 class="font-headline-lg text-headline-lg text-primary font-bold mb-6">Order emails</h1>
+
+<section class="<%= ui.panel %> p-5 mb-6 space-y-4">
+  <div class="flex flex-wrap items-start justify-between gap-4">
+    <div class="space-y-1 font-body-md text-body-md">
+      <p>
+        Status:
+        <% if (health.configured) { %><span class="<%= chip('sent') %>">email is set up</span><% } else { %><span class="<%= chip('failed') %>">email is NOT set up</span><% } %>
+      </p>
+      <p>Every new order is emailed to <strong><%= health.mail.notifyTo %></strong>.</p>
+      <p class="text-on-surface-variant font-body-sm text-body-sm">
+        Sending account: <strong><%= health.mail.user || 'none' %></strong> via <%= health.mail.host %>:<%= health.mail.port %> (settings from <%= health.mail.source %>).
+        <a class="text-secondary font-bold hover:underline" href="<%= base %>/settings">Change in Settings</a>
+      </p>
+      <p class="text-on-surface-variant font-body-sm text-body-sm">
+        <%= health.totals.sent %> sent, <%= health.totals.failed %> failed, <%= health.totals.skipped %> skipped.
+        <% if (health.lastSent) { %>Last delivered <%= when(health.lastSent.created_at) %>.<% } %>
+        <% if (health.waiting.length) { %><strong class="text-error"><%= plural(health.waiting.length, 'order') %> still without a delivered email.</strong> Failed ones are retried automatically every 5 minutes.<% } %>
+      </p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <form method="post" action="<%= base %>/emails/verify" data-confirm="Log in to the mail server to check the settings? Nothing is sent." data-confirm-button="Yes, check connection"><input type="hidden" name="_csrf" value="<%= csrfToken %>" /><button class="<%= ui.btnOutline %> !py-2" type="submit">Check connection</button></form>
+      <form method="post" action="<%= base %>/emails/test" data-confirm="Send a test email to <%= health.mail.notifyTo %>?" data-confirm-button="Yes, send test"><input type="hidden" name="_csrf" value="<%= csrfToken %>" /><button class="<%= ui.btnNavy %> !py-2" type="submit">Send test email</button></form>
+      <% if (health.waiting.length) { %>
+        <form method="post" action="<%= base %>/emails/send-pending" data-confirm="Send <%= plural(health.waiting.length, 'waiting order email') %> to <%= health.mail.notifyTo %> now?" data-confirm-button="Yes, send now"><input type="hidden" name="_csrf" value="<%= csrfToken %>" /><button class="<%= ui.btnGold %> !py-2" type="submit">Send <%= health.waiting.length %> waiting now</button></form>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<form method="get" action="<%= base %>/emails" class="<%= ui.panel %> p-4 mb-4 flex flex-wrap gap-3 items-end">
+  <div><label class="<%= ui.label %>" for="e-status">Result</label><select id="e-status" name="status" class="<%= ui.select %>"><option value="">All</option><% for (const s of ['sent', 'failed', 'skipped']) { %><option value="<%= s %>" <%= filters.status === s ? 'selected' : '' %>><%= s %></option><% } %></select></div>
+  <div><label class="<%= ui.label %>" for="e-kind">Type</label><select id="e-kind" name="kind" class="<%= ui.select %>"><option value="">All</option><option value="order" <%= filters.kind === 'order' ? 'selected' : '' %>>Order emails</option><option value="test" <%= filters.kind === 'test' ? 'selected' : '' %>>Tests</option></select></div>
+  <button class="<%= ui.btnNavy %> !py-2" type="submit">Filter</button><a href="<%= base %>/emails" class="<%= ui.btnOutline %> !py-2">Reset</a>
+</form>
+
+<%- include('partials/bulk', { kind: 'emails', label: 'email record', total: pagination.total, pageCount: rows.length, filters }) %>
+<div class="<%= ui.panel %> overflow-x-auto">
+  <table class="w-full text-left font-body-sm text-body-sm">
+    <thead class="bg-surface-subtle text-on-surface-variant font-label-sm text-label-sm uppercase"><tr><th class="px-3 py-2 w-8"><input type="checkbox" data-bulk-all aria-label="Select all on this page" /></th><th class="px-3 py-2">When</th><th class="px-3 py-2">Result</th><th class="px-3 py-2">Order</th><th class="px-3 py-2">Sent to</th><th class="px-3 py-2">Why sent</th><th class="px-3 py-2">Details</th></tr></thead>
+    <tbody>
+      <% if (rows.length === 0) { %><tr><td colspan="7" class="px-3 py-6 text-center text-on-surface-variant">No email records yet. They appear here as soon as an order is placed.</td></tr><% } %>
+      <% for (const e of rows) { %>
+        <tr class="border-t border-border-grid align-top">
+          <td class="px-3 py-2"><input type="checkbox" name="ids" value="<%= e.id %>" form="bulk-form" data-bulk-row aria-label="Select" /></td>
+          <td class="px-3 py-2 whitespace-nowrap"><%= when(e.created_at) %></td>
+          <td class="px-3 py-2"><span class="<%= chip(e.status) %>"><%= e.status %></span></td>
+          <td class="px-3 py-2"><% if (e.order_number) { %><a class="font-bold text-secondary hover:underline" href="<%= base %>/orders/<%= e.order_number %>"><%= e.order_number %></a><% } else { %><span class="text-on-surface-variant">test</span><% } %></td>
+          <td class="px-3 py-2 break-all"><%= e.to_address %></td>
+          <td class="px-3 py-2"><%= e.trigger_name %></td>
+          <td class="px-3 py-2 break-words max-w-md"><%= e.error || e.message_id || '' %></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('partials/pager') %>

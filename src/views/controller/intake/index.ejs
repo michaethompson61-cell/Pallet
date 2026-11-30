@@ -1,0 +1,61 @@
+<div class="mb-6">
+  <a href="<%= base %>/pallets" class="font-label-md text-label-md text-secondary font-bold hover:underline">&larr; All pallets</a>
+  <h1 class="font-headline-lg text-headline-lg text-primary font-bold">Add a pallet from a Facebook post</h1>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+  <section class="<%= ui.panel %> p-6 space-y-5 lg:col-span-2">
+    <ol class="list-decimal pl-5 space-y-2 font-body-md text-body-md">
+      <li>Open the post on Facebook. Copy the link from the post's share menu.</li>
+      <li>Select the post's text (a long press on a phone), copy it, and paste it below. Include the photos from the post as files.</li>
+      <li>Press <em>Read this post</em>. You get a draft with the price, retail value, units, condition, category, location and item list filled in, and a list of anything the reader was unsure about.</li>
+      <li>Check the draft and press <em>Publish pallet</em>. It goes straight into the category shown on the draft.</li>
+    </ol>
+    <p class="font-body-sm text-body-sm text-on-surface-variant">
+      The site cannot open Facebook pages itself (Facebook needs a login for most posts, and its terms do not allow automatic reading), so the post text is pasted by you.
+      The link is stored with the pallet so you can always find the original post.
+    </p>
+
+    <form method="post" action="<%= base %>/intake" enctype="multipart/form-data" class="space-y-4" novalidate data-confirm="Read this post into a draft? Nothing is published yet." data-confirm-button="Yes, read it">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <div>
+        <label for="source-url" class="<%= ui.label %>">Link of the Facebook post</label>
+        <input id="source-url" name="sourceUrl" type="url" maxlength="500" value="<%= values.sourceUrl ?? '' %>" placeholder="https://www.facebook.com/..." class="<%= ui.input %><%= errors.sourceUrl ? ' border-error' : '' %>" />
+        <% if (errors.sourceUrl) { %><p class="<%= ui.fieldError %>"><%= errors.sourceUrl %></p><% } %>
+      </div>
+      <div>
+        <label for="post-text" class="<%= ui.label %>">Text of the post</label>
+        <textarea id="post-text" name="postText" rows="12" maxlength="10000" class="<%= ui.input %><%= errors.postText ? ' border-error' : '' %>" placeholder="Paste the post here, exactly as written."><%= values.postText ?? '' %></textarea>
+        <% if (errors.postText) { %><p class="<%= ui.fieldError %>"><%= errors.postText %></p><% } %>
+      </div>
+      <div>
+        <label for="post-photos" class="<%= ui.label %>">Photos from the post (optional, up to <%= 12 %>)</label>
+        <input id="post-photos" name="newImages" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif" class="<%= ui.input %>" />
+        <% if (errors.newImages) { %><p class="<%= ui.fieldError %>"><%= errors.newImages %></p><% } %>
+      </div>
+      <button type="submit" class="<%= ui.btnGold %>">Read this post</button>
+    </form>
+  </section>
+
+  <aside class="<%= ui.panel %> p-5 space-y-3">
+    <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Recent posts</h2>
+    <% if (recent.length === 0) { %><p class="font-body-sm text-body-sm text-on-surface-variant">None yet.</p><% } %>
+    <ul class="space-y-3">
+      <% for (const row of recent) { %>
+        <li class="font-body-sm text-body-sm border-b border-border-grid/60 pb-3">
+          <% if (row.status === 'draft') { %>
+            <a href="<%= base %>/intake/<%= row.id %>" class="font-bold text-secondary hover:underline">Draft: <%= row.values.title || 'untitled' %></a>
+          <% } else if (row.status === 'published') { %>
+            <span class="font-bold">Published as LOT #<%= row.lot_number %></span>
+          <% } else { %>
+            <span class="text-on-surface-variant">Discarded</span>
+          <% } %>
+          <div class="flex flex-wrap items-center gap-2 mt-1">
+            <span class="<%= chip(row.status === 'published' ? 'sent' : row.status === 'draft' ? 'amber' : 'grey') %>"><%= row.status %></span>
+            <span class="text-on-surface-variant"><%= whenMs(row.created_at) %></span>
+          </div>
+        </li>
+      <% } %>
+    </ul>
+  </aside>
+</div>

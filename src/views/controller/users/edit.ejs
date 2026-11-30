@@ -1,0 +1,53 @@
+<%
+  const v = (name) => String(values[name] ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const field = (id, name, label, type = 'text', attrs = '', hint = '') => `<div><label for="${id}" class="${ui.label}">${label}</label><input id="${id}" name="${name}" type="${type}" value="${type === 'password' ? '' : v(name)}" class="${ui.input}${errors[name] ? ' border-error' : ''}" ${attrs} />${hint ? `<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">${hint}</p>` : ''}${errors[name] ? `<p class="${ui.fieldError}">${String(errors[name]).replace(/</g, '&lt;')}</p>` : ''}</div>`;
+%>
+<div class="mb-6">
+  <a href="<%= base %>/users" class="font-label-md text-label-md text-secondary font-bold hover:underline">&larr; All users</a>
+  <h1 class="font-headline-lg text-headline-lg text-primary font-bold"><%= deleted ? 'Deleted account' : user.full_name %></h1>
+  <p class="font-body-sm text-body-sm text-on-surface-variant">Account #<%= user.id %>, joined <%= when(user.created_at) %></p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+  <div class="lg:col-span-2 space-y-6">
+    <% if (deleted) { %>
+      <section class="<%= ui.panel %> p-6"><p class="font-body-md text-body-md text-on-surface-variant">This account was deleted. Its personal details were wiped; only its past orders remain on file.</p></section>
+    <% } else { %>
+      <form method="post" action="<%= base %>/users/<%= user.id %>" class="<%= ui.panel %> p-6 space-y-4" novalidate data-confirm="Save these details for <%= user.full_name %>?" data-confirm-button="Yes, save">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Account details</h2>
+        <%- field('fullName', 'fullName', 'Full name', 'text', 'maxlength="100" required') %>
+        <%- field('businessName', 'businessName', 'Business name', 'text', 'maxlength="120" required') %>
+        <%- field('email', 'email', 'Email (the buyer signs in with it)', 'email', 'maxlength="254" required') %>
+        <%- field('phone', 'phone', 'Phone', 'tel', 'maxlength="20" required') %>
+        <%- field('newPassword', 'newPassword', 'Set a new password (optional)', 'password', 'autocomplete="new-password" maxlength="128"', 'Leave empty to keep the current password. Setting one signs the buyer out on every device.') %>
+        <button type="submit" class="<%= ui.btnGold %>">Save changes</button>
+      </form>
+    <% } %>
+
+    <section class="<%= ui.panel %> p-5">
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold mb-3">Orders (<%= orders.length %>)</h2>
+      <% if (orders.length === 0) { %><p class="font-body-sm text-body-sm text-on-surface-variant">No orders.</p><% } else { %>
+        <ul class="divide-y divide-border-grid/60 font-body-sm text-body-sm">
+          <% for (const o of orders) { %>
+            <li class="py-2 flex flex-wrap items-center justify-between gap-2"><a href="<%= base %>/orders/<%= o.order_number %>" class="font-bold text-secondary hover:underline"><%= o.order_number %></a><span class="text-on-surface-variant"><%= when(o.created_at) %></span><span class="<%= chip(o.status) %>"><%= o.status %></span><span class="font-semibold"><%= formatMoney(o.total_cents) %></span></li>
+          <% } %>
+        </ul>
+      <% } %>
+    </section>
+  </div>
+
+  <% if (!deleted) { %>
+    <aside class="<%= ui.panel %> border-error p-5 space-y-3">
+      <h2 class="font-headline-sm text-headline-sm text-error font-bold">Delete this account</h2>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">
+        The buyer can no longer sign in and is signed out everywhere.
+        <% if (orders.length) { %>Their <%= plural(orders.length, 'order') %> stay on file with every personal detail wiped.<% } else { %>They have no orders, so the account is removed completely.<% } %>
+      </p>
+      <form method="post" action="<%= base %>/users/<%= user.id %>/delete" data-confirm="Permanently delete the account of <%= user.full_name %> (<%= user.email %>)? This cannot be undone." data-confirm-word="DELETE" data-confirm-button="Delete account forever">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <button type="submit" class="<%= ui.btnDanger %> w-full">Delete account</button>
+      </form>
+    </aside>
+  <% } %>
+</div>

@@ -1,0 +1,11 @@
+<div class="<%= ui.pageHeader %>">
+  <div>
+    <h1 class="font-headline-lg text-headline-lg text-primary font-bold"><%= heading %></h1>
+    <% if (locals.intro) { %>
+      <p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-2xl"><%= intro %></p>
+    <% } %>
+  </div>
+  <% if (locals.actionHref) { %>
+    <a href="<%= actionHref %>" class="<%= ui.btnOutline %>"><%= actionLabel %></a>
+  <% } %>
+</div>

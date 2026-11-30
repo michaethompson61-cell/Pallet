@@ -1,0 +1,532 @@
+[
+  {
+    "lotNumber": "4821",
+    "kind": "pallet",
+    "division": "tools-hardware",
+    "title": "Premium Power Tools & Consumer Tech (DeWalt, Sony, JBL, Bosch)",
+    "shortTitle": "DeWalt, Sony, JBL Tech & Tools",
+    "condition": {
+      "label": "Grade A Overstock & Returns",
+      "tone": "amber",
+      "group": "overstock"
+    },
+    "units": 98,
+    "pallets": 1,
+    "msrp": 8450,
+    "price": 1490,
+    "location": "Forest City Depot Dock A",
+    "ribbon": null,
+    "flash": false,
+    "featured": true,
+    "stock": 1,
+    "minOrder": 1,
+    "image": "/images/lots/lot-4821.jpg",
+    "gallery": [
+      "/images/lots/lot-4821.jpg",
+      "https://images.pexels.com/photos/4483862/pexels-photo-4483862.jpeg",
+      "https://images.pexels.com/photos/4487363/pexels-photo-4487363.jpeg",
+      "https://images.pexels.com/photos/4483608/pexels-photo-4483608.jpeg"
+    ],
+    "video": null,
+    "manifest": [
+      ["885911532014", "DeWalt 20V MAX Cordless Drill Combo Kit", "Overstock", 229.0, 4],
+      ["027242919426", "Sony WH-1000XM4 Noise Canceling Headphones", "Box Damaged", 348.0, 3],
+      ["050036373845", "JBL Charge 5 Waterproof Portable Speaker", "Overstock", 179.95, 4],
+      ["000346487192", "Bosch 12V 2-Tool Cordless Combo Kit", "Overstock", 149.0, 4],
+      ["885911421099", "DeWalt XR Brushless Impact Driver Kit", "Overstock", 199.0, 4],
+      ["050036388108", "JBL Tune 510BT Wireless On-Ear Headphones", "Overstock", 49.95, 20],
+      ["027242920521", "Sony SRS-XB13 Extra Bass Portable Speaker", "Box Damaged", 59.99, 14],
+      ["885911606180", "DeWalt 20V MAX Oscillating Multi-Tool", "Overstock", 129.0, 6],
+      ["000346481855", "Bosch 18V Compact Drill/Driver", "Overstock", 99.0, 8],
+      ["050036391146", "JBL Tune 110 In-Ear Wired Earbuds", "Overstock", 29.99, 31]
+    ]
+  },
+  {
+    "lotNumber": "4829",
+    "kind": "pallet",
+    "division": "small-appliances",
+    "title": "Major Brand Small Appliances (Ninja, Keurig, Instant Pot, Cuisinart)",
+    "shortTitle": "Kitchen Appliances Ninja/Keurig",
+    "condition": {
+      "label": "Clean Shelf Pulls",
+      "tone": "green",
+      "group": "overstock"
+    },
+    "units": 64,
+    "pallets": 1,
+    "msrp": 5200,
+    "price": 890,
+    "location": "Forest City Depot Dock B",
+    "ribbon": null,
+    "flash": false,
+    "featured": true,
+    "stock": 1,
+    "minOrder": 1,
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDJhsEz8r-_7okf2-a-UE-SCJetp6sO6ZKr99k3V5GBh56SsjA5FARxi0gS8C2OPzMuu1rbAXZmoW8UXJzNucajkCW8cndotJHbXkgbGcB9fK_Yz1EkBv6vT-koXM02uO581uDKHlta5f9pQ2xIGuP-JzjniO4yDLyHCwbpfMXeXW3cAvlvp-g7eAvvX_oH2X7S1bWIb6SRhjM_ipJdxnwkxp2pide33PcuYFwLdrU",
+    "gallery": [
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuDJhsEz8r-_7okf2-a-UE-SCJetp6sO6ZKr99k3V5GBh56SsjA5FARxi0gS8C2OPzMuu1rbAXZmoW8UXJzNucajkCW8cndotJHbXkgbGcB9fK_Yz1EkBv6vT-koXM02uO581uDKHlta5f9pQ2xIGuP-JzjniO4yDLyHCwbpfMXeXW3cAvlvp-g7eAvvX_oH2X7S1bWIb6SRhjM_ipJdxnwkxp2pide33PcuYFwLdrU",
+      "https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg",
+      "https://images.pexels.com/photos/4483608/pexels-photo-4483608.jpeg",
+      "https://images.pexels.com/photos/4487363/pexels-photo-4487363.jpeg"
+    ],
+    "video": null,
+    "manifest": [
+      ["622356566061", "Ninja 4-Qt Air Fryer AF101", "Shelf Pull", 99.99, 8],
+      ["072179235385", "Keurig K-Duo Coffee Maker", "Shelf Pull", 129.99, 6],
+      ["853084001225", "Instant Pot Duo 8-Qt Multi-Cooker", "Shelf Pull", 119.99, 8],
+      ["086279047239", "Cuisinart 14-Cup Food Processor", "Shelf Pull", 199.99, 2],
+      ["622356568218", "Ninja Personal Blender Pro", "Shelf Pull", 79.99, 14],
+      ["086279077229", "Cuisinart 4-Slice Toaster", "Shelf Pull", 59.99, 26]
+    ]
+  },
+  {
+    "lotNumber": "4834",
+    "kind": "pallet",
+    "division": "target-overstock",
+    "title": "Target Big Box Overstock Assortment (Home, Bedding & Patio)",
+    "shortTitle": "Target Overstock Home & Patio",
+    "condition": {
+      "label": "Target Surplus Mix",
+      "tone": "blue",
+      "group": "overstock"
+    },
+    "units": 142,
+    "pallets": 1,
+    "msrp": 6800,
+    "price": 1150,
+    "location": "Forest City Depot Dock C",
+    "ribbon": null,
+    "flash": false,
+    "featured": true,
+    "stock": 1,
+    "minOrder": 1,
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDv7HegLrMnO4k49aYZbPF_x02CGzOqX19Ev_oAtpnJYtPNudmTBCFZIqNny22f75e10g9lQxjd79Hn9vtMSbVJkBIwJ6uaQiI_JoO0nN8UCBuRwAho3maKcMbwZDhLEi0tWQNiWfy6VdpPpB1qePisH5icKkpJzFdwEm_PFOiZgDyuSHnzbr6MPTCxJzqphf_2WcmW_QcZ55MX_UhFy0J_BQWHa3CFad76vpQb8rU",
+    "gallery": [
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuDv7HegLrMnO4k49aYZbPF_x02CGzOqX19Ev_oAtpnJYtPNudmTBCFZIqNny22f75e10g9lQxjd79Hn9vtMSbVJkBIwJ6uaQiI_JoO0nN8UCBuRwAho3maKcMbwZDhLEi0tWQNiWfy6VdpPpB1qePisH5icKkpJzFdwEm_PFOiZgDyuSHnzbr6MPTCxJzqphf_2WcmW_QcZ55MX_UhFy0J_BQWHa3CFad76vpQb8rU",
+      "https://images.pexels.com/photos/4483608/pexels-photo-4483608.jpeg",
+      "https://images.pexels.com/photos/4487363/pexels-photo-4487363.jpeg",
+      "https://images.pexels.com/photos/4483609/pexels-photo-4483609.jpeg"
+    ],
+    "video": null,
+    "manifest": [
+      ["490650100123", "Threshold Microfiber Sheet Set, Queen", "Shelf Pull", 34.99, 30],
+      ["490680321453", "Room Essentials Patio Seat Cushion Set", "Shelf Pull", 39.99, 24],
+      ["490020912844", "Threshold Decorative Throw Pillow 2-Pack", "Shelf Pull", 29.99, 40],
+      ["490650219811", "Project 62 Area Rug 5x7", "Box Damaged", 89.99, 10],
+      ["490680355012", "Smith & Hawken Solar Lantern Set", "Overstock", 44.99, 18],
+      ["490020983340", "Opalhouse Comforter Set, Full/Queen", "Shelf Pull", 79.99, 20]
+    ]
+  },
+  {
+    "lotNumber": "FTL-7001",
+    "kind": "truckload",
+    "division": "truckloads",
+    "title": "Full 53ft Trailer - High-Density Mixed Retail Liquidation (24 Pallets)",
+    "shortTitle": "53ft Truckload - 24 Pallets",
+    "condition": {
+      "label": "Direct Distribution FTL",
+      "tone": "amber",
+      "group": "truckload"
+    },
+    "units": 2400,
+    "pallets": 24,
+    "msrp": 89000,
+    "price": 14500,
+    "location": "24 - 26 Pallets Full Load",
+    "ribbon": "Bin Store Favorite",
+    "flash": false,
+    "featured": true,
+    "stock": 1,
+    "minOrder": 1,
+    "image": "https://lh3.googleusercontent.com/aida-public/AB6AXuDtgoiUXtQSd9AmUaE-jyeR9tZtBsT4qh9EwOyJPhjH2VdbDxa1BPxL-CXw3vAycPpLOfg1xzK_DhZcdFZPzrw9--Hk_MSOlZiHtmk7sb4e04tf_G2lCtjkn1I9E_liYgkH9lXb29UxBZbKR97GYpgOmCoifYVJF905cTWy1B7GIIiL56aBI5pIPwCiWNyDgQdQGAGizkqa0NeVEuCrJP4iCTuBhCHhkggxrw3YQFM",
+    "gallery": [
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuDtgoiUXtQSd9AmUaE-jyeR9tZtBsT4qh9EwOyJPhjH2VdbDxa1BPxL-CXw3vAycPpLOfg1xzK_DhZcdFZPzrw9--Hk_MSOlZiHtmk7sb4e04tf_G2lCtjkn1I9E_liYgkH9lXb29UxBZbKR97GYpgOmCoifYVJF905cTWy1B7GIIiL56aBI5pIPwCiWNyDgQdQGAGizkqa0NeVEuCrJP4iCTuBhCHhkggxrw3YQFM",
+      "https://images.pexels.com/photos/4483609/pexels-photo-4483609.jpeg",
+      "https://images.pexels.com/photos/4487364/pexels-photo-4487364.jpeg",
+      "https://images.pexels.com/photos/4483775/pexels-photo-4483775.jpeg"
+    ],
+    "video": null,
+    "manifest": [
+      ["885911532014", "DeWalt 20V MAX Cordless Drill Combo Kit", "Overstock", 229.0, 12],
+      ["622356566061", "Ninja 4-Qt Air Fryer AF101", "Shelf Pull", 99.99, 12],
+      ["490650100123", "Threshold Microfiber Sheet Set, Queen", "Shelf Pull", 34.99, 12],
+      ["050036373845", "JBL Charge 5 Waterproof Portable Speaker", "Overstock", 179.95, 12],
+      ["853084001225", "Instant Pot Duo 8-Qt Multi-Cooker", "Shelf Pull", 119.99, 12]
+    ]
+  },
+  {
+    "lotNumber": "4837",
+    "kind": "pallet",
+    "division": "tools-hardware",
+    "title": "Milwaukee M18 & DeWalt 20V Cordless Tool Pallet (Drills, Saws, Batteries)",
+    "shortTitle": "Milwaukee & DeWalt Cordless Tools",
+    "condition": {
+      "label": "Grade A Overstock",
+      "tone": "amber",
+      "group": "overstock"
+    },
+    "units": 72,
+    "pallets": 1,
+    "msrp": 11800,
+    "price": 1890,
+    "location": "Forest City Depot Dock A",
+    "ribbon": null,
+    "flash": false,
+    "featured": false,
+    "stock": 1,
+    "minOrder": 1,
+    "image": "https://images.pexels.com/photos/4487363/pexels-photo-4487363.jpeg",
+    "gallery": [
+      "https://images.pexels.com/photos/4487363/pexels-photo-4487363.jpeg",
+      "https://images.pexels.com/photos/4483609/pexels-photo-4483609.jpeg",
+      "https://images.pexels.com/photos/4487364/pexels-photo-4487364.jpeg",
+      "https://images.pexels.com/photos/4483775/pexels-photo-4483775.jpeg"
+    ],
+    "video": null,
+    "manifest": [
+      ["045242530107", "Milwaukee M18 FUEL Hammer Drill Kit", "Overstock", 249.0, 8],
+      ["045242504894", "Milwaukee M18 Cordless Circular Saw", "Overstock", 199.0, 6],
+      ["885911606302", "DeWalt 20V MAX Cordless Circular Saw", "Overstock", 179.0, 8],
+      ["885911387493", "DeWalt 20V MAX 5.0Ah Battery", "Overstock", 99.0, 20],
+      ["045242298250", "Milwaukee M18 Starter Kit Charger", "Overstock", 69.0, 30]
+    ]
+  },
+  {
+    "lotNumber": "4840",
+    "kind": "pallet",
+    "division": "small-appliances",
+    "title": "Ninja Air Fryers & Keurig Brewers - Customer Returns",
+    "shortTitle": "Ninja & Keurig Customer Returns",
+    "condition": {
+      "label": "Customer Returns",
+      "tone": "amber",
+      "group": "returns"
+    },
+    "units": 80,
+    "pallets": 1,
+    "msrp": 6400,
+    "price": 980,
+    "location": "Forest City Depot Dock B",
+    "ribbon": null,
+    "flash": false,
+    "featured": false,
+    "stock": 1,
+    "minOrder": 1,
+    "image": "https://images.pexels.com/photos/4487364/pexels-photo-4487364.jpeg",
+    "gallery": [
+      "https://images.pexels.com/photos/4487364/pexels-photo-4487364.jpeg",
+      "https://images.pexels.com/photos/4483775/pexels-photo-4483775.jpeg",
+      "https://images.pexels.com/photos/4483860/pexels-photo-4483860.jpeg",
+      "https://images.pexels.com/photos/8377802/pexels-photo-8377802.jpeg"
+    ],
+    "video": null,
+    "manifest": [
+      ["622356566313", "Ninja Foodi 6-in-1 Indoor Grill", "Customer Return", 199.99, 6],
+      ["072179235484", "Keurig K-Elite Coffee Maker", "Customer Return", 149.99, 10],
+      ["622356568331", "Ninja Air Fryer Max XL", "Customer Return", 129.99, 14],
+      ["086279106141", "Cuisinart Air Fryer Toaster Oven", "Customer Return", 159.99, 6],
+      ["853084001478", "Instant Pot Vortex Plus Air Fryer", "Customer Return", 119.99, 44]
+    ]
+  },
+  {
+    "lotNumber": "4842",
+    "kind": "pallet",
+    "division": "consumer-tech",
+    "title": "Audio, TVs & Gaming Gear (Sony, JBL, Samsung, Philips)",
+    "shortTitle": "Sony, JBL, Samsung Audio & TV",
+    "condition": {
+      "label": "Grade A Overstock",
+      "tone": "amber",
+      "group": "overstock"
+    },
+    "units": 58,
+    "pallets": 1,
+    "msrp": 13200,
+    "price": 2350,
+    "location": "Forest City Depot Dock A",
+    "ribbon": null,
+    "flash": false,
+    "featured": false,
+    "stock": 1,
+    "minOrder": 1,
+    "image": "https://images.pexels.com/photos/4483775/pexels-photo-4483775.jpeg",
+    "gallery": [
+      "https://images.pexels.com/photos/4483775/pexels-photo-4483775.jpeg",
+      "https://images.pexels.com/photos/4483860/pexels-photo-4483860.jpeg",
+      "https://images.pexels.com/photos/8377802/pexels-photo-8377802.jpeg",
+      "https://images.pexels.com/photos/4483862/pexels-photo-4483862.jpeg"
+    ],
+    "video": null,
+    "manifest": [
+      [
+        "887276538211",
+        "Samsung 43\" Crystal UHD Smart TV",
+        "Overstock",
+        329.99,
+        8
+      ],
+      ["027242925168", "Sony HT-S100F Soundbar", "Overstock", 149.99, 10],
+      ["050036391474", "JBL Flip 6 Portable Speaker", "Overstock", 129.95, 12],
+      ["609585259851", "Philips 4000 Series Soundbar", "Overstock", 129.99, 8],
+      ["711719577294", "PlayStation DualSense Controller", "Overstock", 69.99, 20]
+    ]
+  },
+  {
+    "lotNumber": "4845",
+    "kind": "pallet",
+    "division": "target-overstock",
+    "title": "Target Bedding & Home Decor Overstock",
+    "shortTitle": "Target Bedding & Home Decor",
+    "condition": {
+      "label": "Clean Shelf Pulls",
+      "tone": "green",
+      "group": "overstock"
+    },
+    "units": 120,
+    "pallets": 1,
+    "msrp": 5400,
+    "price": 920,
+    "location": "Forest City Depot Dock C",
+    "ribbon": null,
+    "flash": false,
+    "featured": false,
+    "stock": 1,
+    "minOrder": 1,
+    "image": "https://images.pexels.com/photos/4483860/pexels-photo-4483860.jpeg",
+    "gallery": [
+      "https://images.pexels.com/photos/4483860/pexels-photo-4483860.jpeg",
+      "https://images.pexels.com/photos/8377802/pexels-photo-8377802.jpeg",
+      "https://images.pexels.com/photos/4483862/pexels-photo-4483862.jpeg",
+      "https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg"
+    ],
+    "video": null,
+    "manifest": [
+      ["490650219934", "Threshold Weighted Blanket 15 lb", "Shelf Pull", 64.99, 16],
+      ["490020912901", "Threshold Cotton Duvet Cover Set", "Shelf Pull", 59.99, 24],
+      ["490680321569", "Room Essentials Storage Ottoman", "Shelf Pull", 39.99, 30],
+      ["490020984122", "Opalhouse Table Lamp", "Shelf Pull", 34.99, 50]
+    ]
+  },
+  {
+    "lotNumber": "4851",
+    "kind": "pallet",
+    "division": "mystery-gaylords",
+    "title": "Amazon Mystery Gaylord - High-Piece Raw Returns",
+    "shortTitle": "Amazon Mystery Gaylord",
+    "condition": {
+      "label": "Raw Customer Returns",
+      "tone": "amber",
+      "group": "returns"
+    },
+    "units": 210,
+    "pallets": 1,
+    "msrp": 7600,
+    "price": 690,
+    "location": "Forest City Depot Staging Floor",
+    "ribbon": null,
+    "flash": true,
+    "featured": false,
+    "stock": 1,
+    "minOrder": 1,
+    "image": "https://images.pexels.com/photos/8377802/pexels-photo-8377802.jpeg",
+    "gallery": [
+      "https://images.pexels.com/photos/8377802/pexels-photo-8377802.jpeg",
+      "https://images.pexels.com/photos/4483862/pexels-photo-4483862.jpeg",
+      "https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg",
+      "https://images.pexels.com/photos/4483608/pexels-photo-4483608.jpeg"
+    ],
+    "video": null,
+    "manifest": [
+      ["840080500211", "Amazon Basics Mixed Electronics Return", "Customer Return", 39.99, 60],
+      ["840080500358", "Amazon Basics Small Kitchen Return", "Customer Return", 29.99, 60],
+      ["840080500499", "Amazon Basics Home Goods Return", "Customer Return", 24.99, 90]
+    ]
+  },
+  {
+    "lotNumber": "4856",
+    "kind": "pallet",
+    "division": "small-appliances",
+    "title": "Instant Pot, Cuisinart & Keurig Closeout Pallet",
+    "shortTitle": "Instant Pot, Cuisinart & Keurig Closeout",
+    "condition": {
+      "label": "Closeout Overstock",
+      "tone": "green",
+      "group": "overstock"
+    },
+    "units": 54,
+    "pallets": 1,
+    "msrp": 4100,
+    "price": 590,
+    "location": "Forest City Depot Dock B",
+    "ribbon": null,
+    "flash": true,
+    "featured": false,
+    "stock": 1,
+    "minOrder": 1,
+    "image": "https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg",
+    "gallery": [
+      "https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg",
+      "https://images.pexels.com/photos/4483608/pexels-photo-4483608.jpeg",
+      "https://images.pexels.com/photos/4487363/pexels-photo-4487363.jpeg",
+      "https://images.pexels.com/photos/4483609/pexels-photo-4483609.jpeg"
+    ],
+    "video": null,
+    "manifest": [
+      ["853084001225", "Instant Pot Duo 6-Qt Multi-Cooker", "Overstock", 99.99, 12],
+      ["086279047321", "Cuisinart Coffee Center 12-Cup", "Overstock", 129.99, 10],
+      ["072179235651", "Keurig K-Cafe Single Serve", "Overstock", 159.99, 8],
+      ["086279077304", "Cuisinart Stand Mixer 5.5-Qt", "Overstock", 179.99, 6],
+      ["853084001560", "Instant Pot Mini Cooker", "Overstock", 49.99, 18]
+    ]
+  },
+  {
+    "lotNumber": "4860",
+    "kind": "pallet",
+    "division": "tools-hardware",
+    "title": "Bosch & DeWalt Hardware - Box Damage Closeout",
+    "shortTitle": "Bosch & DeWalt Box Damage Closeout",
+    "condition": {
+      "label": "Box Damage Closeout",
+      "tone": "amber",
+      "group": "overstock"
+    },
+    "units": 110,
+    "pallets": 1,
+    "msrp": 6900,
+    "price": 990,
+    "location": "Forest City Depot Dock A",
+    "ribbon": null,
+    "flash": true,
+    "featured": false,
+    "stock": 1,
+    "minOrder": 1,
+    "image": "https://images.pexels.com/photos/4483608/pexels-photo-4483608.jpeg",
+    "gallery": [
+      "https://images.pexels.com/photos/4483608/pexels-photo-4483608.jpeg",
+      "https://images.pexels.com/photos/4487363/pexels-photo-4487363.jpeg",
+      "https://images.pexels.com/photos/4483609/pexels-photo-4483609.jpeg",
+      "https://images.pexels.com/photos/4487364/pexels-photo-4487364.jpeg"
+    ],
+    "video": null,
+    "manifest": [
+      ["000346481992", "Bosch 18V Brushless Drill/Driver Kit", "Box Damaged", 159.0, 14],
+      ["885911606401", "DeWalt Mechanics Tool Set 108-Piece", "Box Damaged", 89.0, 22],
+      ["000346487302", "Bosch Laser Distance Measure", "Box Damaged", 69.0, 24],
+      ["885911421206", "DeWalt 20V MAX Jig Saw", "Box Damaged", 129.0, 12],
+      ["885911421313", "DeWalt Tough Case Storage Set", "Box Damaged", 39.0, 38]
+    ]
+  },
+  {
+    "lotNumber": "FTL-7002",
+    "kind": "truckload",
+    "division": "truckloads",
+    "title": "Full 53ft Trailer - Electronics & Home Mix (26 Pallets)",
+    "shortTitle": "53ft Truckload - 26 Pallets",
+    "condition": {
+      "label": "Direct Distribution FTL",
+      "tone": "amber",
+      "group": "truckload"
+    },
+    "units": 2600,
+    "pallets": 26,
+    "msrp": 96000,
+    "price": 16200,
+    "location": "24 - 26 Pallets Full Load",
+    "ribbon": "Bin Store Favorite",
+    "flash": false,
+    "featured": false,
+    "stock": 1,
+    "minOrder": 1,
+    "image": "https://images.pexels.com/photos/4483862/pexels-photo-4483862.jpeg",
+    "gallery": [
+      "https://images.pexels.com/photos/4483862/pexels-photo-4483862.jpeg",
+      "https://images.pexels.com/photos/4483610/pexels-photo-4483610.jpeg",
+      "https://images.pexels.com/photos/4483608/pexels-photo-4483608.jpeg",
+      "https://images.pexels.com/photos/4487363/pexels-photo-4487363.jpeg"
+    ],
+    "video": null,
+    "manifest": [
+      [
+        "887276538211",
+        "Samsung 43\" Crystal UHD Smart TV",
+        "Overstock",
+        329.99,
+        10
+      ],
+      ["027242925168", "Sony HT-S100F Soundbar", "Overstock", 149.99, 10],
+      ["622356568331", "Ninja Air Fryer Max XL", "Shelf Pull", 129.99, 10],
+      ["072179235484", "Keurig K-Elite Coffee Maker", "Shelf Pull", 149.99, 10]
+    ]
+  },
+  {
+    "lotNumber": "FTL-7003",
+    "kind": "truckload",
+    "division": "truckloads",
+    "title": "Full 53ft Trailer - Target Overstock Mix (24 Pallets)",
+    "shortTitle": "53ft Truckload - 24 Pallets Target",
+    "condition": {
+      "label": "Direct Distribution FTL",
+      "tone": "amber",
+      "group": "truckload"
+    },
+    "units": 2300,
+    "pallets": 24,
+    "msrp": 78000,
+    "price": 12800,
+    "location": "24 - 26 Pallets Full Load",
+    "ribbon": null,
+    "flash": false,
+    "featured": false,
+    "stock": 1,
+    "minOrder": 1,
+    "image": "https://images.pexels.com/photos/4483609/pexels-photo-4483609.jpeg",
+    "gallery": [
+      "https://images.pexels.com/photos/4483609/pexels-photo-4483609.jpeg",
+      "https://images.pexels.com/photos/4487364/pexels-photo-4487364.jpeg",
+      "https://images.pexels.com/photos/4483775/pexels-photo-4483775.jpeg",
+      "https://images.pexels.com/photos/4483860/pexels-photo-4483860.jpeg"
+    ],
+    "video": null,
+    "manifest": [
+      ["490650100123", "Threshold Microfiber Sheet Set, Queen", "Shelf Pull", 34.99, 12],
+      ["490680321453", "Room Essentials Patio Seat Cushion Set", "Shelf Pull", 39.99, 12],
+      ["490020912844", "Threshold Decorative Throw Pillow 2-Pack", "Shelf Pull", 29.99, 12],
+      ["490650219934", "Threshold Weighted Blanket 15 lb", "Shelf Pull", 64.99, 12]
+    ]
+  },
+  {
+    "lotNumber": "4863",
+    "kind": "pallet",
+    "division": "mystery-gaylords",
+    "title": "Mystery Gaylord - Mixed Home & Electronics Returns",
+    "shortTitle": "Mixed Home & Electronics Gaylord",
+    "condition": {
+      "label": "Raw Customer Returns",
+      "tone": "amber",
+      "group": "returns"
+    },
+    "units": 180,
+    "pallets": 1,
+    "msrp": 6400,
+    "price": 590,
+    "location": "Forest City Depot Staging Floor",
+    "ribbon": null,
+    "flash": false,
+    "featured": false,
+    "stock": 1,
+    "minOrder": 1,
+    "image": "https://images.pexels.com/photos/4483775/pexels-photo-4483775.jpeg",
+    "gallery": [
+      "https://images.pexels.com/photos/4483775/pexels-photo-4483775.jpeg",
+      "https://images.pexels.com/photos/4483860/pexels-photo-4483860.jpeg",
+      "https://images.pexels.com/photos/8377802/pexels-photo-8377802.jpeg",
+      "https://images.pexels.com/photos/4483862/pexels-photo-4483862.jpeg"
+    ],
+    "video": null,
+    "manifest": [
+      ["840080500604", "Mixed Electronics Return", "Customer Return", 44.99, 60],
+      ["840080500741", "Mixed Home Goods Return", "Customer Return", 29.99, 60],
+      ["840080500888", "Mixed Small Appliance Return", "Customer Return", 34.99, 60]
+    ]
+  }
+]

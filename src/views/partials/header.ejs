@@ -1,0 +1,85 @@
+<header
+  class="fixed top-0 left-0 right-0 z-50 bg-primary-container text-on-primary shadow-[0_2px_12px_rgba(0,30,96,0.18)]"
+>
+  <div class="max-w-7xl mx-auto px-3 min-[360px]:px-4 sm:px-6 py-2 lg:py-0 flex flex-wrap lg:flex-nowrap items-center gap-x-space-md gap-y-space-sm lg:gap-space-lg">
+    <a href="/" class="flex items-center gap-space-sm sm:gap-space-md min-w-0 order-1">
+      <span aria-hidden="true" class="material-symbols-outlined text-deal-yellow text-[24px] min-[360px]:text-[28px] sm:text-[32px] shrink-0">storefront</span>
+      <div class="flex flex-col leading-tight min-w-0">
+        <span class="font-headline-sm text-[16px] leading-5 font-semibold sm:text-headline-sm text-on-primary uppercase tracking-tight whitespace-nowrap">Jeff's Mega Store</span
+        ><span class="font-label-sm text-[8px] min-[360px]:text-[9px] leading-3 font-bold sm:text-label-sm text-deal-yellow tracking-wide sm:tracking-wider uppercase whitespace-nowrap"
+          >Wholesale &amp; Liquidation Depot</span
+        >
+      </div>
+    </a>
+    <form class="order-3 lg:order-2 basis-full lg:basis-auto lg:flex-1 lg:max-w-2xl min-w-0" action="/pallet-lots" method="get" role="search">
+      <div
+        class="flex items-center bg-surface-container-lowest rounded-lg overflow-hidden border border-border-grid focus-within:ring-2 focus-within:ring-deal-yellow"
+      >
+        <label class="flex items-center gap-space-xs bg-surface-subtle px-space-md border-r border-border-grid text-on-surface font-label-md text-label-md shrink-0 cursor-pointer hover:bg-surface-container relative">
+  <span class="sr-only">Search in</span>
+  <select name="division" class="appearance-none bg-transparent truncate max-w-[84px] sm:max-w-[110px] pr-4 cursor-pointer focus:outline-none [field-sizing:content]">
+    <option value="">All Lots</option>
+    <% for (const division of navDivisions) { %>
+      <option value="<%= division.slug %>" <%- searchDivision === division.slug ? 'selected' : '' %>><%= division.name %></option>
+    <% } %>
+  </select>
+  <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-outline pointer-events-none absolute right-1">arrow_drop_down</span>
+</label><input
+          class="w-full min-w-0 px-space-md py-2.5 bg-transparent text-on-surface font-body-md text-body-md placeholder-outline focus:outline-none"
+          name="q"
+          maxlength="80"
+          autocomplete="off"
+          aria-label="Search manifests, pallets, wholesale lots, SKU"
+          value="<%= searchQuery %>"
+          placeholder="Search manifests, pallets, wholesale lots, SKU..."
+          type="text"
+        /><button
+          aria-label="Execute Search"
+          class="bg-deal-yellow hover:bg-deal-yellow-soft text-primary px-space-lg py-2.5 font-label-lg text-label-lg flex items-center justify-center transition-colors shrink-0"
+          type="submit"
+        >
+          <span aria-hidden="true" class="material-symbols-outlined text-[22px]">search</span>
+        </button>
+      </div>
+    </form>
+    <div class="order-2 lg:order-3 ml-auto flex items-center gap-space-sm sm:gap-space-md shrink-0">
+      <a
+        class="flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-space-xs min-w-10 min-[360px]:min-w-11 h-11 lg:h-auto text-on-primary hover:text-deal-yellow transition-colors font-label-lg text-label-lg"
+        href="<%= paths['reseller-account'] %>"
+        ><span aria-hidden="true" class="material-symbols-outlined text-[24px]">badge</span>
+        <span class="sm:hidden max-w-[64px] truncate text-[10px] leading-3 font-bold uppercase"><%= user ? user.full_name.split(' ')[0] : 'Sign In' %></span>
+        <div class="hidden sm:flex flex-col text-left leading-none">
+          <span class="text-[10px] text-on-primary-container uppercase"><%= user ? 'My Account' : 'B2B Portal' %></span
+          ><span class="font-label-md text-label-md font-bold"><%= user ? user.full_name.split(' ')[0] : 'Sign In / Register' %></span>
+        </div></a
+      ><a
+        class="flex items-center justify-center gap-space-sm bg-deal-yellow hover:bg-deal-yellow-soft text-primary min-w-10 min-[360px]:min-w-11 h-11 lg:h-auto px-space-sm min-[360px]:px-space-md py-2 rounded-lg font-label-lg text-label-lg font-bold transition-colors"
+        href="<%= paths['wholesale-cart'] %>"
+        ><div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-[22px]">shopping_cart</span
+          ><span class="sr-only md:hidden">Cart</span
+          ><span
+            class="absolute -top-2 -right-2 bg-primary text-deal-yellow text-[10px] font-extrabold min-w-4 h-4 px-0.5 rounded-full flex items-center justify-center border border-deal-yellow"
+            data-cart-count
+            ><%= cartSummary.palletCount %></span
+          >
+        </div>
+        <div class="hidden md:flex flex-col text-left leading-none">
+          <span class="text-[10px] uppercase font-bold text-primary/80">Cart</span><span data-cart-label><%= cartSummary.subtotal %> (<%= cartSummary.palletCount %> Pallets)</span>
+        </div></a
+      >
+    </div>
+  </div>
+  <div
+    class="bg-surface-container-lowest text-on-surface border-t border-border-grid shadow-[0_1px_4px_rgba(0,30,96,0.06)]"
+  >
+    <div class="max-w-7xl mx-auto px-3 min-[360px]:px-4 sm:px-6 flex items-center justify-between overflow-x-auto">
+      <nav class="flex items-center gap-space-lg font-label-md text-label-md py-2.5 whitespace-nowrap" aria-label="Departments">
+        <% for (const department of navItems) { %>
+          <% const active = currentPath === department.path || (currentPath === '/' && department.slug === 'all-pallet-lots'); %>
+          <a href="<%= department.path %>" class="<%= active ? 'transition-colors py-1 text-secondary font-bold border-b-2 border-secondary' : 'text-on-surface-variant hover:text-on-surface transition-colors py-1' %>" <%- active ? 'aria-current="page"' : '' %>><%= department.label %></a>
+        <% } %>
+      </nav>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,48 @@
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+  <h1 class="font-headline-lg text-headline-lg text-primary font-bold">Pallets <span class="text-on-surface-variant font-body-md text-body-md">(<%= pagination.total %>)</span></h1>
+  <div class="flex flex-wrap gap-2">
+    <a href="<%= base %>/intake" class="<%= ui.btnOutline %>">Add from a Facebook post</a>
+    <a href="<%= base %>/import" class="<%= ui.btnOutline %>">Import from a folder</a>
+    <a href="<%= base %>/pallets/new" class="<%= ui.btnGold %>">Add a pallet</a>
+  </div>
+</div>
+
+<form method="get" action="<%= base %>/pallets" class="<%= ui.panel %> p-4 mb-6 grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
+  <div><label class="<%= ui.label %>" for="f-q">Search</label><input id="f-q" name="q" value="<%= filters.q %>" class="<%= ui.input %>" placeholder="Lot number or title" /></div>
+  <div><label class="<%= ui.label %>" for="f-div">Category</label>
+    <select id="f-div" name="division" class="<%= ui.select %>"><option value="">All categories</option>
+      <% for (const d of divisions) { %><option value="<%= d.slug %>" <%= filters.division === d.slug ? 'selected' : '' %>><%= d.name %></option><% } %>
+    </select></div>
+  <div><label class="<%= ui.label %>" for="f-stock">Stock</label>
+    <select id="f-stock" name="stock" class="<%= ui.select %>">
+      <option value="">All</option><option value="in" <%= filters.stock === 'in' ? 'selected' : '' %>>On sale</option><option value="out" <%= filters.stock === 'out' ? 'selected' : '' %>>Sold out</option>
+    </select></div>
+  <div class="flex gap-2"><button class="<%= ui.btnNavy %>" type="submit">Filter</button><a href="<%= base %>/pallets" class="<%= ui.btnOutline %>">Reset</a></div>
+</form>
+
+<%- include('../partials/bulk', { kind: 'pallets', label: 'pallet', total: pagination.total, pageCount: rows.length, filters }) %>
+<div class="<%= ui.panel %> overflow-x-auto">
+  <table class="w-full text-left font-body-sm text-body-sm">
+    <thead class="bg-surface-subtle text-on-surface-variant font-label-sm text-label-sm uppercase">
+      <tr><th class="px-3 py-2 w-8"><input type="checkbox" data-bulk-all aria-label="Select all on this page" /></th><th class="px-3 py-2">Photo</th><th class="px-3 py-2">Lot</th><th class="px-3 py-2">Category</th><th class="px-3 py-2">Price</th><th class="px-3 py-2">Stock</th><th class="px-3 py-2">Ordered</th><th class="px-3 py-2"></th></tr>
+    </thead>
+    <tbody>
+      <% if (rows.length === 0) { %><tr><td colspan="8" class="px-3 py-6 text-center text-on-surface-variant">No pallets match.</td></tr><% } %>
+      <% for (const lot of rows) { %>
+        <tr class="border-t border-border-grid align-middle">
+          <td class="px-3 py-2"><input type="checkbox" name="ids" value="<%= lot.id %>" form="bulk-form" data-bulk-row aria-label="Select" /></td>
+          <td class="px-3 py-2"><img src="<%= thumb(lot.image_url) %>" alt="" class="w-16 h-12 object-cover rounded border border-border-grid" loading="lazy" data-fallback="/images/placeholder.svg" /></td>
+          <td class="px-3 py-2 min-w-[14rem]"><a href="<%= base %>/pallets/<%= lot.id %>" class="font-bold text-secondary hover:underline">#<%= lot.lot_number %></a>
+            <div class="text-on-surface-variant"><%= lot.short_title || lot.title || 'No title yet' %></div>
+            <% if (lot.is_flash) { %><span class="<%= chip('amber') %> mr-1">flash</span><% } %><% if (lot.is_featured) { %><span class="<%= chip('blue') %>">featured</span><% } %></td>
+          <td class="px-3 py-2"><%= lot.division_name || lot.division_slug %></td>
+          <td class="px-3 py-2 font-semibold"><%= lot.price_cents > 0 ? formatMoney(lot.price_cents) : '—' %></td>
+          <td class="px-3 py-2"><% if (lot.stock > 0) { %><span class="font-bold"><%= lot.stock %></span><% } else { %><span class="<%= chip('failed') %>">sold out</span><% } %></td>
+          <td class="px-3 py-2"><%= lot.ordered %></td>
+          <td class="px-3 py-2 text-right whitespace-nowrap"><a href="<%= base %>/pallets/<%= lot.id %>" class="<%= ui.btnOutline %> !px-3 !py-1.5">Edit</a></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/pager') %>

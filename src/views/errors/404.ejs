@@ -1,0 +1,10 @@
+<section class="max-w-3xl mx-auto px-6 py-16 w-full text-center space-y-4">
+  <span aria-hidden="true" class="material-symbols-outlined text-6xl text-outline">search_off</span>
+  <p class="font-label-lg text-label-lg text-secondary font-bold tracking-wider uppercase">Error <%= status %></p>
+  <h1 class="font-headline-lg text-headline-lg text-primary font-bold"><%= message %></h1>
+  <p class="font-body-md text-body-md text-on-surface-variant">The lot may have sold, or the link may be out of date.</p>
+  <div class="flex flex-wrap justify-center gap-3 pt-2">
+    <a href="/pallet-lots" class="<%= ui.btnGold %>">Browse Live Pallets</a>
+    <a href="/" class="<%= ui.btnOutline %>">Back to Home</a>
+  </div>
+</section>

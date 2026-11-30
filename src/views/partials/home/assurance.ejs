@@ -1,0 +1,25 @@
+<%
+  const assurances = [
+    { icon: 'percent', title: '0% Buyer Premium', text: 'Unlike auction sites charging 15-20% hidden fees, our stated wholesale price is what you pay.' },
+    { icon: 'description', title: 'Real UPC Manifests', text: 'Itemized lots contain scannable barcodes, verifiable retail pricing, and realistic condition flags.' },
+    { icon: 'local_shipping', title: 'Dedicated Freight Lane', text: 'Heavily discounted LTL commercial rates directly passed to buyers across the contiguous 48 states.' },
+  ];
+%>
+<!-- High-Trust Wholesale Assurance Banner -->
+<section class="bg-primary text-on-primary py-12">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <% for (const item of assurances) { %>
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded bg-deal-yellow text-primary flex items-center justify-center shrink-0">
+            <span aria-hidden="true" class="material-symbols-outlined text-2xl"><%= item.icon %></span>
+          </div>
+          <div>
+            <h4 class="font-label-lg text-label-lg font-bold text-white"><%= item.title %></h4>
+            <p class="font-body-sm text-body-sm text-primary-fixed mt-1"><%= item.text %></p>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>

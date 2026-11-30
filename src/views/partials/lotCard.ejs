@@ -1,0 +1,94 @@
+<% const truckload = lot.isTruckload; %>
+<div
+  class="bg-surface-container-lowest rounded flex flex-col justify-between overflow-hidden group <%= truckload ? 'border-2 border-deal-yellow shadow-sm hover:shadow-lg transition-all relative' : 'border border-border-grid hover:border-secondary hover:shadow-lg transition-all' %>"
+>
+  <div>
+    <% if (lot.ribbon) { %>
+      <div class="absolute top-0 right-0 bg-deal-yellow text-primary font-bold text-[10px] uppercase px-3 py-1 font-label-sm tracking-wider z-10">
+        <%= lot.ribbon %>
+      </div>
+    <% } %>
+
+    <!-- Thumbnail -->
+    <div class="relative h-56 overflow-hidden border-b border-border-grid <%= truckload ? 'bg-primary-container' : 'bg-surface-subtle' %>">
+      <a href="<%= lot.url %>" class="block w-full h-full" tabindex="-1" aria-hidden="true">
+        <img
+          alt="<%= lot.shortTitle %>"
+          class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 <%= truckload ? 'opacity-90' : '' %>"
+          src="<%= imageUrl(lot.image, 900) %>"
+          loading="lazy"
+          decoding="async"
+          data-fallback="/images/placeholder.svg"
+        />
+      </a>
+      <span class="absolute top-2 left-2 <%= ui.lotBadge %>">
+        <%= lot.badgeLabel %>
+      </span>
+      <% if (!truckload && lot.hasSavings) { %>
+        <span class="absolute top-2 right-2 bg-savings-green-bg text-savings-green text-xs font-bold px-2 py-0.5 rounded border border-savings-green/20">
+          <%= lot.savings %>% OFF MSRP
+        </span>
+      <% } %>
+      <% if (lot.hasLocation) { %>
+        <div class="absolute bottom-2 left-2 bg-black/75 backdrop-blur-sm text-white text-[11px] px-2 py-0.5 rounded flex items-center gap-1 font-label-sm">
+          <span aria-hidden="true" class="material-symbols-outlined text-[14px]"><%= lot.locationIcon %></span> <%= lot.location %>
+        </div>
+      <% } %>
+    </div>
+
+    <!-- Details -->
+    <div class="p-4 space-y-3">
+      <% if (lot.hasCondition || lot.hasUnits) { %>
+        <div class="flex items-center gap-2">
+          <% if (lot.hasCondition) { %><span class="<%= conditionToneClasses[lot.conditionTone] %> font-bold text-[10px] px-2 py-0.5 rounded uppercase"><%= lot.conditionLabel %></span><% } %>
+          <% if (lot.hasUnits) { %><span class="text-on-surface-variant text-xs"><%= lot.unitsLabel %></span><% } %>
+        </div>
+      <% } %>
+      <h3 class="font-headline-sm text-headline-sm text-primary font-bold leading-snug line-clamp-2">
+        <a href="<%= lot.url %>" class="hover:text-secondary transition-colors"><%= lot.title %></a>
+      </h3>
+
+      <%- include('lotPrice', { lot, size: 'card' }) %>
+    </div>
+  </div>
+
+  <!-- Actions -->
+  <div class="p-4 pt-0 space-y-2">
+    <% if (lot.canOrder) { %>
+      <button
+        type="button"
+        class="w-full bg-deal-yellow hover:bg-deal-yellow-soft text-primary font-label-md text-label-md font-bold py-2.5 rounded transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+        data-add-to-order
+        data-lot-number="<%= lot.lotNumber %>"
+      >
+        <span aria-hidden="true" class="material-symbols-outlined text-lg"><%= lot.addIcon %></span>
+        <%= lot.addLabel %>
+      </button>
+    <% } else { %>
+      <a
+        class="w-full bg-deal-yellow hover:bg-deal-yellow-soft text-primary font-label-md text-label-md font-bold py-2.5 rounded transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+        href="<%= site.phoneHref %>"
+      >
+        <span aria-hidden="true" class="material-symbols-outlined text-lg">call</span> Call for the price
+      </a>
+    <% } %>
+
+    <% if (truckload) { %>
+      <a
+        class="w-full bg-primary hover:bg-primary-container text-white font-label-md text-label-md font-semibold py-2 rounded transition-colors flex items-center justify-center gap-1"
+        href="<%= site.phoneHref %>"
+      >
+        <span aria-hidden="true" class="material-symbols-outlined text-base">call</span> Speak with Jeff on Freight
+      </a>
+    <% } else if (lot.hasManifest) { %>
+      <button
+        type="button"
+        class="w-full bg-surface-container-lowest hover:bg-surface-container text-primary font-label-md text-label-md font-semibold py-2 rounded border border-border-grid transition-colors flex items-center justify-center gap-1"
+        data-open-manifest
+        data-manifest-url="<%= lot.manifestPreviewUrl %>"
+      >
+        <span aria-hidden="true" class="material-symbols-outlined text-base">list_alt</span> Inspect Manifest<%= lot.hasUnits ? ` (${lot.units} SKUs)` : '' %>
+      </button>
+    <% } %>
+  </div>
+</div>

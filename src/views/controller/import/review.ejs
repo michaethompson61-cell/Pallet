@@ -1,0 +1,158 @@
+<%
+  const MAX_PALLET_CARDS = 60;
+  const MAX_ITEM_ROWS = 80;
+  const canImport = job.status === 'ready' && !expired && summary.errors === 0 && summary.pallets > 0;
+  const photoUrl = (relative) => `${base}/import/${job.id}/photos/${relative.split('/').pop()}`;
+  const statusTone = { ready: 'amber', committing: 'blue', committed: 'sent', failed: 'failed', discarded: 'grey' };
+%>
+<div class="mb-6">
+  <a href="<%= base %>/import" class="font-label-md text-label-md text-secondary font-bold hover:underline">&larr; Import another folder</a>
+  <div class="flex flex-wrap items-center gap-3 mt-1">
+    <h1 class="font-headline-lg text-headline-lg text-primary font-bold break-all"><%= job.file_name %></h1>
+    <span class="<%= chip(statusTone[job.status] ?? 'grey') %>"><%= job.status %></span>
+  </div>
+  <p class="font-body-sm text-body-sm text-on-surface-variant">Checked <%= whenMs(job.created_at) %></p>
+</div>
+
+<% if (job.status === 'committing') { %>
+  <section class="<%= ui.panel %> p-6 mb-6 space-y-3" role="status">
+    <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Importing now</h2>
+    <div class="w-full h-3 rounded bg-surface-container overflow-hidden"><div class="h-3 bg-deal-yellow" style="width: <%= percent %>%"></div></div>
+    <p class="font-body-md text-body-md"><%= job.progress %> of <%= job.total %> pallet(s) written. This page updates by itself. You can keep working in the store meanwhile.</p>
+  </section>
+<% } else if (job.status === 'committed') { %>
+  <section class="<%= ui.panel %> border-savings-green p-6 mb-6">
+    <h2 class="font-headline-sm text-headline-sm text-savings-green font-bold">Import finished</h2>
+    <p class="font-body-md text-body-md mt-1"><%= job.message %></p>
+    <a href="<%= base %>/pallets" class="<%= ui.btnNavy %> mt-4 inline-flex">Go to the pallets</a>
+  </section>
+<% } else if (job.status === 'failed') { %>
+  <section class="<%= ui.panel %> border-error p-6 mb-6">
+    <h2 class="font-headline-sm text-headline-sm text-error font-bold">The import did not finish</h2>
+    <p class="font-body-md text-body-md mt-1"><%= job.message %></p>
+    <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Nothing was changed in the store. Fix the folder and upload it again.</p>
+  </section>
+<% } else if (job.status === 'discarded') { %>
+  <section class="<%= ui.panel %> p-6 mb-6"><p class="font-body-md text-body-md">This import was discarded. Nothing was saved.</p></section>
+<% } %>
+
+<% if (job.status === 'ready' && expired) { %>
+  <section class="<%= ui.panel %> border-error p-6 mb-6"><p class="font-body-md text-body-md">This review has expired. Upload the folder again.</p></section>
+<% } %>
+
+<% if (job.status === 'ready' && plan) { %>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
+    <% const cards = [['Pallets', summary.pallets], ['New', summary.creates], ...(summary.replaceAll ? [['Existing pallets deleted first', summary.removes]] : [['Replace existing', summary.updates]]), ['Different items', summary.items], ['Units', summary.units.toLocaleString('en-US')], ['Photos used', summary.photos], ['Problems', summary.errors], ['Notes', summary.warnings]]; %>
+    <% for (const [label, value] of cards) { %>
+      <div class="<%= ui.panel %> p-4"><p class="font-label-sm text-label-sm text-on-surface-variant uppercase"><%= label %></p><p class="font-headline-md text-headline-md text-primary font-black"><%= value %></p></div>
+    <% } %>
+  </div>
+
+  <% if (plan.errors.length) { %>
+    <section class="mb-6 p-5 rounded border border-error/40 bg-error-container text-on-error-container space-y-2" role="alert">
+      <h2 class="font-headline-sm text-headline-sm font-bold">Fix these problems in the folder, then upload it again</h2>
+      <p class="font-body-sm">Nothing can be imported until every problem is fixed.</p>
+      <ul class="list-disc pl-5 font-body-sm space-y-1 max-h-80 overflow-y-auto">
+        <% for (const message of plan.errors) { %><li><%= message %></li><% } %>
+      </ul>
+    </section>
+  <% } %>
+
+  <% if (plan.warnings.length) { %>
+    <section class="mb-6 p-5 rounded border border-liquidation-amber/30 bg-liquidation-bg text-liquidation-amber space-y-2">
+      <h2 class="font-headline-sm text-headline-sm font-bold">Notes (these do not stop the import)</h2>
+      <ul class="list-disc pl-5 font-body-sm space-y-1 max-h-60 overflow-y-auto">
+        <% for (const message of plan.warnings.slice(0, 300)) { %><li><%= message %></li><% } %>
+      </ul>
+    </section>
+  <% } %>
+
+  <section class="<%= ui.panel %> p-5 mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div class="font-body-md text-body-md">
+      <% if (canImport) { %>
+        <% if (summary.replaceAll) { %>
+          <strong class="text-error">Replace all.</strong> Pressing Import first DELETES all <%= summary.removes %> pallet(s) now in the store (with their photos and item lists), then adds the <%= summary.creates %> pallet(s) of this folder. Past orders are kept.
+        <% } else { %>
+          <strong>Ready.</strong> Pressing Import creates <%= summary.creates %> new pallet(s)<% if (summary.updates) { %> and replaces <%= summary.updates %> existing one(s) (their photos and item lists are replaced)<% } %>.
+        <% } %>
+      <% } else if (summary.errors) { %>
+        <strong>Not ready:</strong> fix the problems listed above and upload the folder again.
+      <% } %>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <% if (canImport) { %>
+        <form method="post" action="<%= base %>/import/<%= job.id %>/commit"
+          <% if (summary.replaceAll) { %>data-confirm="This will DELETE all <%= summary.removes %> pallet(s) in the store and then add <%= summary.pallets %> pallet(s) from this folder. This cannot be undone." data-confirm-word="DELETE" data-confirm-button="Delete all and import"<% } else { %>data-confirm="Import <%= summary.pallets %> pallet(s) into the store now? <%= summary.creates %> new, <%= summary.updates %> replacing existing pallets. Buyers will see them straight away." data-confirm-button="Yes, import now"<% } %>>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <button type="submit" class="<%= ui.btnGold %>">Import <%= summary.pallets %> pallet(s)</button>
+        </form>
+      <% } %>
+      <% if (job.status === 'ready' || job.status === 'failed') { %>
+        <form method="post" action="<%= base %>/import/<%= job.id %>/discard" data-confirm="Discard this import? Nothing will be saved and the photos will be removed." data-confirm-button="Yes, discard">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <button type="submit" class="<%= ui.btnOutline %>">Discard</button>
+        </form>
+      <% } %>
+    </div>
+  </section>
+
+  <h2 class="font-headline-md text-headline-md text-primary font-bold mb-3">Pallets in this folder</h2>
+  <div class="space-y-6">
+    <% plan.pallets.slice(0, MAX_PALLET_CARDS).forEach((pallet) => { %>
+      <% const retail = pallet.lines.reduce((sum, l) => sum + l.msrpCents * l.qty, 0); %>
+      <section class="<%= ui.panel %> p-5 space-y-4">
+        <div class="flex flex-wrap gap-4 items-start">
+          <div class="grid grid-cols-3 gap-2 w-full sm:w-72 shrink-0">
+            <% pallet.photos.forEach((relative, index) => { %>
+              <img src="<%= photoUrl(relative) %>" alt="Photo <%= index + 1 %> of lot <%= pallet.lot.lotNumber %>" loading="lazy" class="w-full aspect-[4/3] object-cover rounded border <%= index === 0 ? 'border-secondary' : 'border-border-grid' %>" />
+            <% }) %>
+          </div>
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-bold text-primary">LOT #<%= pallet.lot.lotNumber %></span>
+              <span class="<%= chip(pallet.action === 'create' ? 'sent' : 'amber') %>"><%= pallet.action === 'create' ? 'new' : 'replaces existing' %></span>
+            </div>
+            <p class="font-semibold"><%= pallet.lot.title %></p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">
+              Price <%= formatMoney(pallet.lot.price) %> &middot; listed MSRP <%= formatMoney(pallet.lot.msrp) %> &middot; <%= pallet.lot.units %> units &middot; <%= pallet.lot.location %>
+            </p>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Items from the manifest add up to <%= formatMoney(retail) %> at unit MSRP.</p>
+          </div>
+        </div>
+
+        <% if (pallet.lines.length === 0) { %>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">No item list for this pallet.</p>
+        <% } else { %>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left font-body-sm text-body-sm min-w-[640px]">
+              <thead class="<%= ui.tableHeadRow %>"><tr><th class="py-2">Item</th><th class="py-2">UPC</th><th class="py-2">Condition</th><th class="py-2 text-right">Qty</th><th class="py-2 text-right">Unit MSRP</th><th class="py-2 text-right">Line value</th></tr></thead>
+              <tbody class="divide-y divide-border-grid/50">
+                <% pallet.lines.slice(0, MAX_ITEM_ROWS).forEach((line) => { %>
+                  <tr class="align-middle">
+                    <td class="py-2">
+                      <div class="flex items-center gap-3">
+                        <% if (line.image) { %><img src="<%= photoUrl(line.image) %>" alt="" loading="lazy" class="w-12 h-12 object-cover rounded border border-border-grid" /><% } else { %><span class="w-12 h-12 rounded border border-dashed border-border-grid text-[9px] text-on-surface-variant flex items-center justify-center shrink-0">no photo</span><% } %>
+                        <span><%= line.description %></span>
+                      </div>
+                    </td>
+                    <td class="py-2 font-mono text-xs"><%= line.upc %></td>
+                    <td class="py-2"><%= line.condition %></td>
+                    <td class="py-2 text-right font-semibold"><%= line.qty %></td>
+                    <td class="py-2 text-right"><%= formatMoney(line.msrpCents) %></td>
+                    <td class="py-2 text-right"><%= formatMoney(line.msrpCents * line.qty) %></td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+            <% if (pallet.lines.length > MAX_ITEM_ROWS) { %>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-2">Showing <%= MAX_ITEM_ROWS %> of <%= pallet.lines.length %> items. All of them will be imported.</p>
+            <% } %>
+          </div>
+        <% } %>
+        <% if (plan.pallets.length > MAX_PALLET_CARDS && pallet === plan.pallets[MAX_PALLET_CARDS - 1]) { %>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">Showing the first <%= MAX_PALLET_CARDS %> of <%= plan.pallets.length %> pallets. All of them will be imported.</p>
+        <% } %>
+      </section>
+    <% }) %>
+  </div>
+<% } %>

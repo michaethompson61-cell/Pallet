@@ -1,0 +1,16 @@
+<h1 class="font-headline-lg text-headline-lg text-primary font-bold mb-2">Activity log</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Every sign-in and every change made in this room, newest first.</p>
+<%- include('partials/bulk', { kind: 'activity', label: 'activity entry', total: pagination.total, pageCount: rows.length }) %>
+<div class="<%= ui.panel %> overflow-x-auto">
+  <table class="w-full text-left font-body-sm text-body-sm">
+    <thead class="bg-surface-subtle text-on-surface-variant font-label-sm text-label-sm uppercase"><tr><th class="px-3 py-2 w-8"><input type="checkbox" data-bulk-all aria-label="Select all on this page" /></th><th class="px-3 py-2">When</th><th class="px-3 py-2">Action</th><th class="px-3 py-2">Details</th><th class="px-3 py-2">From</th></tr></thead>
+    <tbody>
+      <% if (rows.length === 0) { %><tr><td colspan="5" class="px-3 py-6 text-center text-on-surface-variant">Nothing yet.</td></tr><% } %>
+      <% for (const r of rows) { %>
+        <tr class="border-t border-border-grid align-top">
+          <td class="px-3 py-2"><input type="checkbox" name="ids" value="<%= r.id %>" form="bulk-form" data-bulk-row aria-label="Select" /></td><td class="px-3 py-2 whitespace-nowrap"><%= when(r.created_at) %></td><td class="px-3 py-2 font-bold"><%= r.action %></td><td class="px-3 py-2 break-words"><%= r.detail %></td><td class="px-3 py-2 text-on-surface-variant"><%= r.ip %></td></tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('partials/pager') %>

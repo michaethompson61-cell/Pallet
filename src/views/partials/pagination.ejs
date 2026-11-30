@@ -1,0 +1,17 @@
+<% if (pagination.pages > 1) { %>
+  <nav class="flex items-center justify-center gap-2 mt-8" aria-label="Pages">
+    <% if (pagination.hasPrevious) { %>
+      <a href="<%= pageUrl(pagination.page - 1) %>" class="<%= ui.chip %>" rel="prev">Previous</a>
+    <% } %>
+    <% for (let number = 1; number <= pagination.pages; number += 1) { %>
+      <a
+        href="<%= pageUrl(number) %>"
+        class="<%= number === pagination.page ? ui.chipActive : ui.chip %>"
+        <%- number === pagination.page ? 'aria-current="page"' : '' %>
+      ><%= number %></a>
+    <% } %>
+    <% if (pagination.hasNext) { %>
+      <a href="<%= pageUrl(pagination.page + 1) %>" class="<%= ui.chip %>" rel="next">Next</a>
+    <% } %>
+  </nav>
+<% } %>

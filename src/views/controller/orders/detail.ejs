@@ -1,0 +1,112 @@
+<%
+  const pallets = order.items.reduce((sum, item) => sum + item.quantity * (item.pallets ?? 1), 0);
+  const sent = order.email_sent;
+%>
+<div class="mb-6">
+  <a href="<%= base %>/orders" class="font-label-md text-label-md text-secondary font-bold hover:underline">&larr; All orders</a>
+  <div class="flex flex-wrap items-center gap-3">
+    <h1 class="font-headline-lg text-headline-lg text-primary font-bold">Order <%= order.order_number %></h1>
+    <span class="<%= chip(order.status) %>"><%= order.status %></span>
+  </div>
+  <p class="font-body-sm text-body-sm text-on-surface-variant">Placed <%= when(order.created_at) %></p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+  <div class="lg:col-span-2 space-y-6">
+    <section class="<%= ui.panel %> p-5">
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold mb-3">What was ordered</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left font-body-sm text-body-sm">
+          <thead class="text-on-surface-variant font-label-sm text-label-sm uppercase"><tr><th class="py-2 pr-3">Photo</th><th class="py-2 pr-3">Lot</th><th class="py-2 pr-3 text-right">Qty</th><th class="py-2 pr-3 text-right">Price</th><th class="py-2 text-right">Total</th></tr></thead>
+          <tbody>
+            <% for (const item of order.items) { %>
+              <tr class="border-t border-border-grid align-middle">
+                <td class="py-2 pr-3"><% if (item.image_url) { %><img src="<%= thumb(item.image_url) %>" alt="" class="w-20 h-14 object-cover rounded border border-border-grid" data-fallback="/images/placeholder.svg" /><% } else { %><span class="text-on-surface-variant">deleted</span><% } %></td>
+                <td class="py-2 pr-3"><strong>#<%= item.lot_number %></strong><div class="text-on-surface-variant"><%= item.title %></div></td>
+                <td class="py-2 pr-3 text-right"><%= item.quantity %></td>
+                <td class="py-2 pr-3 text-right"><%= formatMoney(item.unit_price_cents) %></td>
+                <td class="py-2 text-right font-semibold"><%= formatMoney(item.unit_price_cents * item.quantity) %></td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+      <dl class="mt-4 ml-auto max-w-xs space-y-1 font-body-sm text-body-sm">
+        <div class="flex justify-between"><dt class="text-on-surface-variant">Pallets</dt><dd class="font-semibold"><%= pallets %></dd></div>
+        <div class="flex justify-between"><dt class="text-on-surface-variant">Subtotal</dt><dd class="font-semibold"><%= formatMoney(order.subtotal_cents) %></dd></div>
+        <div class="flex justify-between"><dt class="text-on-surface-variant">Freight</dt><dd class="font-semibold"><%= formatMoney(order.freight_cents) %></dd></div>
+        <div class="flex justify-between border-t border-border-grid pt-2 font-headline-sm text-headline-sm text-primary"><dt>Total</dt><dd class="font-black"><%= formatMoney(order.total_cents) %></dd></div>
+      </dl>
+    </section>
+
+    <section class="<%= ui.panel %> p-5 space-y-2">
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Delivery and notes</h2>
+      <p class="font-body-md text-body-md"><%= order.delivery_method === 'freight' ? `Freight to zip ${order.freight_zip} (${order.freight_access})` : 'Dock pickup (older order)' %></p>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Buyer's notes:</p>
+      <p class="font-body-md text-body-md whitespace-pre-wrap"><%= order.notes && order.notes.trim() ? order.notes : '(none)' %></p>
+    </section>
+
+    <section class="<%= ui.panel %> p-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+        <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Email records for this order</h2>
+        <form method="post" action="<%= base %>/orders/<%= order.order_number %>/resend-email" data-confirm="<%= sent ? 'This order email was already delivered. Send it again anyway?' : 'Send the email for this order to the wholesale desk now?' %>" data-confirm-button="Yes, send email">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <button type="submit" class="<%= sent ? ui.btnOutline : ui.btnGold %> !py-2"><%= sent ? 'Send again' : 'Send email now' %></button>
+        </form>
+      </div>
+      <% if (emails.length === 0) { %><p class="font-body-sm text-body-sm text-on-surface-variant">No email attempt has been recorded for this order.</p><% } else { %>
+        <ul class="divide-y divide-border-grid/60 font-body-sm text-body-sm">
+          <% for (const e of emails) { %>
+            <li class="py-2 flex flex-wrap items-start gap-x-4 gap-y-1">
+              <span class="<%= chip(e.status) %>"><%= e.status %></span>
+              <span class="text-on-surface-variant"><%= when(e.created_at) %></span>
+              <span>to <%= e.to_address %> (<%= e.trigger_name %>)</span>
+              <% if (e.error) { %><span class="text-error w-full break-words"><%= e.error %></span><% } %>
+            </li>
+          <% } %>
+        </ul>
+      <% } %>
+    </section>
+  </div>
+
+  <aside class="space-y-6">
+    <section class="<%= ui.panel %> p-5 space-y-2">
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Buyer</h2>
+      <% if (deletedBuyer) { %>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">This buyer deleted their account. The order is kept without personal details.</p>
+      <% } else { %>
+        <p class="font-semibold"><%= order.full_name %></p>
+        <p><%= order.business_name %></p>
+        <p class="break-all"><a class="text-secondary hover:underline" href="mailto:<%= order.email %>"><%= order.email %></a></p>
+        <p><%= order.phone %></p>
+        <a href="<%= base %>/users/<%= order.user_id %>" class="<%= ui.btnOutline %> !py-2 w-full">Open buyer account</a>
+      <% } %>
+    </section>
+
+    <section class="<%= ui.panel %> p-5 space-y-3">
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Change status</h2>
+      <% if (order.status === 'cancelled') { %>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Cancelled orders are final.</p>
+      <% } else { %>
+        <form method="post" action="<%= base %>/orders/<%= order.order_number %>/status" class="space-y-3" data-confirm="Change the status of order <%= order.order_number %>?" data-confirm-button="Yes, change status" data-status-form>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <select name="status" class="<%= ui.select %>" data-status-select>
+            <% for (const s of statuses) { %><option value="<%= s %>" <%= order.status === s ? 'selected' : '' %>><%= s %></option><% } %>
+          </select>
+          <label class="flex items-start gap-2 font-body-sm text-body-sm hidden" data-restock-row><input type="checkbox" name="restock" class="mt-1 accent-secondary" checked /> <span>Put the pallets of this order back on sale</span></label>
+          <button type="submit" class="<%= ui.btnNavy %> w-full">Save status</button>
+        </form>
+      <% } %>
+    </section>
+
+    <section class="<%= ui.panel %> border-error p-5 space-y-3">
+      <h2 class="font-headline-sm text-headline-sm text-error font-bold">Delete this order</h2>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Removes the order record for good (the buyer will no longer see it). Its email records stay in the log.</p>
+      <form method="post" action="<%= base %>/orders/<%= order.order_number %>/delete" class="space-y-3" data-confirm="Permanently delete order <%= order.order_number %>? This cannot be undone." data-confirm-word="DELETE" data-confirm-button="Delete order forever">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <% if (order.status !== 'cancelled') { %><label class="flex items-start gap-2 font-body-sm text-body-sm"><input type="checkbox" name="restock" class="mt-1 accent-secondary" /> <span>Also put its pallets back on sale</span></label><% } %>
+        <button type="submit" class="<%= ui.btnDanger %> w-full">Delete order</button>
+      </form>
+    </section>
+  </aside>
+</div>

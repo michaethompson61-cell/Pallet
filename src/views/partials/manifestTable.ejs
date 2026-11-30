@@ -1,0 +1,39 @@
+<table class="w-full text-left border-collapse">
+  <thead>
+    <tr class="<%= ui.tableHeadRow %>">
+      <th class="py-2">Line</th>
+      <th class="py-2">Item</th>
+      <th class="py-2">UPC / SKU</th>
+      <th class="py-2">Condition</th>
+      <th class="py-2 text-right">Qty</th>
+      <th class="py-2 text-right">Unit MSRP</th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-border-grid/50">
+    <% for (const line of lines) { %>
+      <% const tone = ['Overstock', 'Shelf Pull'].includes(line.condition) ? 'green' : 'amber'; %>
+      <tr>
+        <td class="py-2 font-mono text-xs"><%= String(line.line_no).padStart(2, '0') %></td>
+        <td class="py-2 font-medium">
+          <div class="flex items-center gap-3">
+            <% if (line.image_url) { %><img src="<%= imageUrl(line.image_url, 240) %>" alt="" width="48" height="48" loading="lazy" class="w-12 h-12 object-cover rounded border border-border-grid shrink-0" data-fallback="/images/placeholder.svg" /><% } %>
+            <span><%= line.description %></span>
+          </div>
+        </td>
+        <td class="py-2 font-mono text-xs"><%= line.upc %></td>
+        <td class="py-2">
+          <span class="<%= conditionToneClasses[tone] %> text-[10px] px-1.5 py-0.5 rounded font-bold"><%= line.condition %></span>
+        </td>
+        <td class="py-2 text-right font-semibold"><%= line.qty %></td>
+        <td class="py-2 text-right font-semibold"><%= line.msrp %></td>
+      </tr>
+    <% } %>
+    <% if (remaining > 0) { %>
+      <tr>
+        <td colspan="6" class="py-3 text-on-surface-variant italic">
+          <a class="text-secondary font-bold not-italic hover:underline" href="<%= lot.breakdownUrl %>"><%= remaining.toLocaleString('en-US') %> more items. See the full list with every price.</a>
+        </td>
+      </tr>
+    <% } %>
+  </tbody>
+</table>

@@ -1,0 +1,60 @@
+<section class="<%= ui.page %>">
+  <%- include('../partials/pageHeader', { heading: 'Checkout', intro: 'Reserve your pallets now. The wholesale desk confirms your invoice and deposit details.' }) %>
+
+  <div class="<%= ui.mainWithSidebar %>">
+    <form method="post" action="/checkout" class="lg:col-span-2 <%= ui.panel %> p-6 space-y-6" novalidate data-checkout-form>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+      <% if (errors._form) { %>
+        <%- include('../partials/formError', { message: errors._form }) %>
+      <% } %>
+
+      <fieldset class="space-y-3">
+        <legend class="font-headline-sm text-headline-sm text-primary font-bold mb-2">Delivery</legend>
+        <label class="flex items-start gap-3 p-4 border border-border-grid rounded">
+          <input type="radio" name="deliveryMethod" value="freight" class="mt-1 accent-secondary" checked />
+          <span>
+            <span class="block font-label-lg text-label-lg text-primary font-bold">LTL / FTL Freight</span>
+            <span class="block font-body-sm text-body-sm text-on-surface-variant">R+L Carriers, Estes, and TForce. Rate is added to your invoice.</span>
+          </span>
+        </label>
+        <% if (errors.deliveryMethod) { %><p class="<%= ui.fieldError %>"><%= errors.deliveryMethod %></p><% } %>
+      </fieldset>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <%- include('../partials/field', { id: 'checkout-zip', name: 'zip', label: 'Destination Zip Code', value: values.zip, error: errors.zip, attrs: 'inputmode="numeric" maxlength="5" autocomplete="postal-code"' }) %>
+        <div>
+          <label for="checkout-access" class="<%= ui.label %>">Delivery Requirement</label>
+          <select id="checkout-access" name="access" class="<%= ui.select %>">
+            <%- include('../partials/selectOptions', { options: accessOptions, selected: values.access }) %>
+          </select>
+          <% if (errors.access) { %><p class="<%= ui.fieldError %>"><%= errors.access %></p><% } %>
+        </div>
+      </div>
+
+      <div>
+        <label for="checkout-notes" class="<%= ui.label %>">Notes for the wholesale desk (optional)</label>
+        <textarea id="checkout-notes" name="notes" rows="3" maxlength="500" class="<%= ui.input %>"><%= values.notes || '' %></textarea>
+        <% if (errors.notes) { %><p class="<%= ui.fieldError %>"><%= errors.notes %></p><% } %>
+      </div>
+
+      <button type="submit" class="<%= ui.btnGold %> w-full">Reserve Pallets &amp; Request Invoice</button>
+    </form>
+
+    <aside class="<%= ui.panel %> p-6 space-y-4">
+      <h2 class="font-headline-md text-headline-md text-primary font-bold">Your Order</h2>
+      <ul class="divide-y divide-border-grid/60">
+        <% for (const line of cart.lines) { %>
+          <li class="py-3 flex justify-between gap-3 font-body-sm text-body-sm">
+            <span><strong class="text-primary"><%= line.lot.badgeLabel %></strong> x <%= line.quantity %><br /><span class="text-on-surface-variant"><%= line.lot.shortTitle %></span></span>
+            <span class="font-semibold"><%= line.lineTotal %></span>
+          </li>
+        <% } %>
+      </ul>
+      <div class="flex justify-between pt-3 border-t border-border-grid">
+        <span class="font-label-lg text-label-lg text-primary font-bold">Subtotal</span>
+        <span class="font-metric-price text-metric-price text-primary font-black"><%= cart.subtotal %></span>
+      </div>
+    </aside>
+  </div>
+</section>

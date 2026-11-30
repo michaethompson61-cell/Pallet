@@ -1,0 +1,41 @@
+<section class="<%= ui.page %>">
+  <%- include('../partials/pageHeader', { heading: 'Manifest Downloads', intro: 'Itemized manifests with UPCs, MSRP, and condition flags for every lot on the floor today.' }) %>
+
+  <div class="flex flex-wrap gap-3 mb-8">
+    <a href="/manifests/today.pdf" class="<%= ui.btnGold %>"><span aria-hidden="true" class="material-symbols-outlined text-lg">picture_as_pdf</span> Today's Manifest (PDF)</a>
+    <a href="/manifests/today.csv" class="<%= ui.btnOutline %>"><span aria-hidden="true" class="material-symbols-outlined text-lg">file_download</span> Today's Manifest (.CSV)</a>
+  </div>
+
+  <div class="<%= ui.panel %> overflow-x-auto">
+    <table class="w-full text-left border-collapse font-body-sm text-body-sm">
+      <thead>
+        <tr class="border-b border-border-grid text-on-surface-variant font-label-md text-label-md bg-surface-subtle">
+          <th class="p-3">Lot</th><th class="p-3">Description</th><th class="p-3 text-right">Units</th><th class="p-3 text-right">MSRP</th><th class="p-3 text-right">Price</th><th class="p-3 text-right">Manifest</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-border-grid/50">
+        <% for (const lot of lots) { %>
+          <tr>
+            <td class="p-3 font-mono text-xs"><a href="<%= lot.url %>" class="text-secondary font-bold hover:underline"><%= lot.badgeLabel %></a></td>
+            <td class="p-3 font-medium"><%= lot.title %></td>
+            <td class="p-3 text-right"><%= lot.hasUnits ? lot.units.toLocaleString('en-US') : '—' %></td>
+            <td class="p-3 text-right text-outline line-through"><%= lot.hasMsrp ? lot.msrp : '—' %></td>
+            <td class="p-3 text-right font-semibold"><%= lot.hasPrice ? lot.price : '—' %></td>
+            <td class="p-3 text-right whitespace-nowrap">
+              <a class="text-primary hover:text-secondary font-bold" href="<%= lot.manifestCsvUrl %>">CSV</a>
+              <span class="text-outline mx-1">|</span>
+              <a class="text-primary hover:text-secondary font-bold" href="<%= lot.manifestPdfUrl %>">PDF</a>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="manifest-terms" class="<%= ui.panel %> mt-8 p-6 space-y-2">
+    <h2 class="font-headline-md text-headline-md text-primary font-bold">Manifest Terms</h2>
+    <p class="font-body-md text-body-md text-on-surface-variant">
+      Itemized lots contain scannable barcodes, verifiable retail pricing, and realistic condition flags. Verify line-by-line itemization, UPCs, brand names, and condition grades before placing your deposit.
+    </p>
+  </div>
+</section>

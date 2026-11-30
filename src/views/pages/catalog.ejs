@@ -1,0 +1,116 @@
+<% const sorts = [
+  ['featured', 'Featured'],
+  ['price-asc', 'Price: Low to High'],
+  ['price-desc', 'Price: High to Low'],
+  ['savings', 'Biggest Savings'],
+  ['units', 'Most Units'],
+]; %>
+<% const conditions = [['', 'All Conditions'], ['overstock', 'Overstock'], ['returns', 'Customer Returns'], ['truckload', 'Truckload']]; %>
+
+<section class="<%= ui.page %>">
+  <div class="<%= ui.pageHeader %>">
+    <div>
+      <h1 class="font-headline-lg text-headline-lg text-primary font-bold">
+        <%= query.q ? `Results for "${query.q}"` : department.label %>
+      </h1>
+      <p class="font-body-md text-body-md text-on-surface-variant mt-1 max-w-xl">
+        Filter itemized manifests, shelf-pull lots, and direct unmanifested shrink-wrapped gaylords.
+      </p>
+    </div>
+    <div class="flex items-center gap-3">
+      <button type="button" class="lg:hidden <%= ui.btnOutline %> !py-2" data-filter-open>
+        <span aria-hidden="true" class="material-symbols-outlined text-lg">filter_list</span> Filters
+      </button>
+      <label for="sort" class="font-label-md text-label-md text-on-surface-variant">Sort:</label>
+      <select form="filter-form" id="sort" name="sort" class="px-3 py-1.5 border border-border-grid rounded text-label-md bg-white focus:border-secondary focus:outline-none">
+        <% for (const [value, label] of sorts) { %>
+          <option value="<%= value %>" <%- query.sort === value ? 'selected' : '' %>><%= label %></option>
+        <% } %>
+      </select>
+    </div>
+  </div>
+
+  <div class="flex flex-col lg:flex-row gap-gutter-desktop">
+    <div class="fixed inset-0 z-[55] bg-black/60 hidden" data-filter-overlay></div>
+
+    <aside
+      id="filter-rail"
+      class="fixed inset-y-0 left-0 z-[60] w-80 max-w-[85vw] -translate-x-full transition-transform duration-300 bg-surface-container-lowest border-r border-border-grid overflow-y-auto p-4 lg:static lg:z-auto lg:w-[280px] lg:max-w-none lg:translate-x-0 lg:shrink-0 lg:self-start lg:border lg:rounded lg:overflow-visible"
+      aria-label="Filters"
+    >
+      <div class="flex items-center justify-between mb-4 lg:hidden">
+        <span class="font-headline-sm text-headline-sm text-primary font-bold">Filters</span>
+        <button type="button" data-filter-close aria-label="Close filters"><span aria-hidden="true" class="material-symbols-outlined">close</span></button>
+      </div>
+
+      <form id="filter-form" method="get" action="<%= currentPath %>" class="space-y-6" data-catalog-form>
+        <input type="hidden" name="q" value="<%= query.q || '' %>" />
+
+        <fieldset>
+          <legend class="font-label-lg text-label-lg text-primary font-bold mb-2">Division</legend>
+          <label class="flex items-center gap-2 py-1 text-body-sm cursor-pointer">
+            <input type="radio" name="division" value="" class="accent-secondary" <%- !query.division ? 'checked' : '' %> /> All Divisions
+          </label>
+          <% for (const division of facets) { %>
+            <label class="flex items-center justify-between gap-2 py-1 text-body-sm cursor-pointer">
+              <span class="flex items-center gap-2">
+                <input type="radio" name="division" value="<%= division.slug %>" class="accent-secondary" <%- query.division === division.slug ? 'checked' : '' %> />
+                <%= division.name %>
+              </span>
+              <span class="text-on-surface-variant"><%= division.lotCount %></span>
+            </label>
+          <% } %>
+        </fieldset>
+
+        <fieldset>
+          <legend class="font-label-lg text-label-lg text-primary font-bold mb-2">Condition</legend>
+          <% for (const [value, label] of conditions) { %>
+            <label class="flex items-center gap-2 py-1 text-body-sm cursor-pointer">
+              <input type="radio" name="condition" value="<%= value %>" class="accent-secondary" <%- (query.condition || '') === value ? 'checked' : '' %> />
+              <%= label %>
+            </label>
+          <% } %>
+        </fieldset>
+
+        <fieldset>
+          <legend class="font-label-lg text-label-lg text-primary font-bold mb-2">Wholesale Lot Price</legend>
+          <div class="flex items-center gap-2">
+            <input type="number" name="minPrice" min="0" step="50" placeholder="Min $" value="<%= query.minPrice ?? '' %>" class="<%= ui.input %>" aria-label="Minimum price" />
+            <input type="number" name="maxPrice" min="0" step="50" placeholder="Max $" value="<%= query.maxPrice ?? '' %>" class="<%= ui.input %>" aria-label="Maximum price" />
+          </div>
+        </fieldset>
+
+        <div class="flex gap-2">
+          <button type="submit" class="<%= ui.btnNavy %> flex-1 !py-2">Apply</button>
+          <a href="<%= currentPath %>" class="<%= ui.btnOutline %> !py-2">Clear</a>
+        </div>
+      </form>
+    </aside>
+
+    <div id="catalog-results" class="flex-1 min-w-0" data-catalog-results>
+      <p class="font-label-md text-label-md text-on-surface-variant mb-4">
+        <% if (pagination.total === 0) { %>
+          No lots in stock match these filters.
+        <% } else { %>
+          Showing <strong class="text-primary"><%= pagination.offset + 1 %>-<%= pagination.offset + lots.length %></strong>
+          of <strong class="text-primary"><%= pagination.total %></strong> lots in stock
+        <% } %>
+      </p>
+
+      <% if (lots.length === 0) { %>
+        <div class="<%= ui.panel %> p-8 text-center space-y-3">
+          <span aria-hidden="true" class="material-symbols-outlined text-4xl text-outline">search_off</span>
+          <p class="font-body-md text-body-md text-on-surface-variant">Try a different division or clear your filters. Unlisted gaylords arrive daily.</p>
+          <a href="<%= currentPath %>" class="<%= ui.btnNavy %>">Clear filters</a>
+        </div>
+      <% } else { %>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          <% for (const lot of lots) { %>
+            <%- include('../partials/lotCard', { lot }) %>
+          <% } %>
+        </div>
+        <%- include('../partials/pagination') %>
+      <% } %>
+    </div>
+  </div>
+</section>

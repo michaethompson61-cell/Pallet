@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+    <meta
+      name="description"
+      content="Direct-from-source liquidation pallets and full truckloads at 70% to 90% below wholesale MSRP. Verified manifests, zero buyer premiums."
+    />
+    <meta name="csrf-token" content="<%= csrfToken %>" />
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="<%= assetUrl('/css/app.css') %>" />
+  </head>
+  <body class="bg-surface font-body-md text-on-surface antialiased">
+    <%- include('partials/header') %>
+
+    <main class="w-full pt-[var(--header-offset)] bg-surface min-h-screen">
+      <div class="flex flex-col w-full">
+        <%- include('partials/flash') %>
+        <%- body %>
+        <%- include('partials/toast') %>
+        <%- include('partials/manifestModal') %>
+      </div>
+    </main>
+
+    <%- include('partials/footer') %>
+
+    <script type="module" src="<%= assetUrl('/js/main.js') %>"></script>
+    <% if (pageScript) { %>
+      <script type="module" src="<%= assetUrl('/js/pages/' + pageScript + '.js') %>"></script>
+    <% } %>
+  </body>
+</html>

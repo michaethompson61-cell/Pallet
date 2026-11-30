@@ -1,0 +1,42 @@
+<section class="<%= ui.pageNarrow %>">
+  <%- include('../partials/pageHeader', { heading: 'Order ' + order.order_number, intro: 'Reserved on ' + order.created_at + ' UTC. Status: ' + order.status + '.' }) %>
+
+  <div class="<%= ui.panel %> overflow-hidden">
+    <div class="p-6 overflow-x-auto">
+      <table class="w-full text-left border-collapse font-body-sm text-body-sm">
+        <thead>
+          <tr class="<%= ui.tableHeadRow %>">
+            <th class="py-2">Lot</th><th class="py-2">Description</th><th class="py-2 text-right">Qty</th><th class="py-2 text-right">Price</th><th class="py-2 text-right">Total</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-border-grid/50">
+          <% for (const item of order.items) { %>
+            <tr>
+              <td class="py-3 font-mono text-xs"><%= item.lot_number %></td>
+              <td class="py-3 font-medium"><%= item.title %></td>
+              <td class="py-3 text-right"><%= item.quantity %></td>
+              <td class="py-3 text-right"><%= item.unitPrice %></td>
+              <td class="py-3 text-right font-semibold"><%= item.lineTotal %></td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+    <dl class="bg-surface-subtle border-t border-border-grid p-6 space-y-2 font-body-md text-body-md">
+      <div class="flex justify-between"><dt class="text-on-surface-variant">Subtotal</dt><dd class="font-semibold"><%= order.subtotal %></dd></div>
+      <div class="flex justify-between">
+        <dt class="text-on-surface-variant"><%= order.delivery_method === 'freight' ? 'Freight to ' + order.freight_zip : 'Dock pickup' %></dt>
+        <dd class="font-semibold"><%= order.delivery_method === 'freight' ? order.freight : 'Free' %></dd>
+      </div>
+      <div class="flex justify-between pt-3 border-t border-border-grid">
+        <dt class="font-label-lg text-label-lg text-primary font-bold">Total</dt>
+        <dd class="font-metric-price text-metric-price text-primary font-black"><%= order.total %></dd>
+      </div>
+    </dl>
+  </div>
+
+  <p class="mt-6 font-body-md text-body-md text-on-surface-variant">
+    Questions about your invoice or deposit? Call <a class="text-secondary font-bold hover:underline" href="<%= site.phoneHref %>"><%= site.phoneDisplay %></a>
+    or email <a class="text-secondary font-bold hover:underline" href="mailto:<%= site.email %>"><%= site.email %></a>.
+  </p>
+</section>

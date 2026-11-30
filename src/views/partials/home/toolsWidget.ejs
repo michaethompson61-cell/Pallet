@@ -1,0 +1,167 @@
+<!-- Walmart Business Inspired Bulk Tools Widget -->
+<section class="max-w-7xl mx-auto px-6 py-12 w-full" id="freight-calc">
+  <div class="bg-surface-container-lowest rounded-lg border border-border-grid shadow-sm overflow-hidden">
+    <!-- Tab Header Strip -->
+    <div class="bg-surface-subtle border-b border-border-grid flex flex-wrap items-center">
+      <button
+        class="px-6 py-4 font-label-lg text-label-lg font-bold text-secondary border-b-2 border-secondary bg-surface-container-lowest flex items-center gap-2 transition-all"
+        id="tab-btn-freight"
+        type="button"
+        role="tab"
+        data-tab-button="freight"
+        aria-selected="true"
+      >
+        <span aria-hidden="true" class="material-symbols-outlined text-xl">local_shipping</span>
+        LTL Freight Rate Estimator
+      </button>
+      <button
+        class="px-6 py-4 font-label-lg text-label-lg font-semibold text-on-surface-variant hover:text-primary flex items-center gap-2 transition-all"
+        id="tab-btn-lookup"
+        type="button"
+        role="tab"
+        data-tab-button="lookup"
+        aria-selected="false"
+      >
+        <span aria-hidden="true" class="material-symbols-outlined text-xl">qr_code_scanner</span>
+        Manifest &amp; SKU Search
+      </button>
+    </div>
+    <!-- Tab Content Area -->
+    <div class="p-6 md:p-8">
+      <!-- Tab 1: Freight Estimator -->
+      <div class="space-y-6" id="tab-pane-freight" role="tabpanel" data-tab-pane="freight">
+        <div class="max-w-2xl">
+          <h3 class="font-headline-md text-headline-md text-primary font-bold">
+            Calculate Instant Freight from Forest City Depot (NC 28043)
+          </h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            We contract with R+L Carriers, Estes, and TForce. Get estimated dock-to-dock or liftgate residential
+            delivery rates.
+          </p>
+        </div>
+        <form id="freight-form" class="grid grid-cols-1 md:grid-cols-4 gap-4" novalidate>
+          <div>
+            <label for="dest-zip" class="<%= ui.label %>"
+              >Destination Zip Code</label
+            >
+            <input
+              class="<%= ui.input %>"
+              id="dest-zip"
+              name="zip"
+              inputmode="numeric"
+              maxlength="5"
+              autocomplete="postal-code"
+              required
+              placeholder="e.g. 29601"
+              type="text"
+            />
+          </div>
+          <div>
+            <label for="dest-pallets" class="<%= ui.label %>"
+              >Pallet Count</label
+            >
+            <select
+              class="<%= ui.select %>"
+              id="dest-pallets"
+              name="pallets"
+            >
+              <%- include('../selectOptions', { options: palletOptions }) %>
+            </select>
+          </div>
+          <div>
+            <label for="dest-access" class="<%= ui.label %>"
+              >Delivery Requirement</label
+            >
+            <select
+              class="<%= ui.select %>"
+              id="dest-access"
+              name="access"
+            >
+              <%- include('../selectOptions', { options: accessOptions }) %>
+            </select>
+          </div>
+          <div class="flex items-end">
+            <button
+              class="w-full bg-primary hover:bg-primary-container text-white font-label-lg text-label-lg font-bold py-2.5 rounded transition-colors flex items-center justify-center gap-2"
+              type="submit"
+            >
+              <span aria-hidden="true" class="material-symbols-outlined text-lg">calculate</span> Quote Shipping
+            </button>
+          </div>
+        </form>
+        <p id="freight-error" class="hidden font-body-sm text-body-sm text-error font-bold" role="alert"></p>
+        <!-- Freight Result Card -->
+        <div
+          class="hidden p-4 rounded bg-surface-container border border-secondary/20 flex flex-col md:flex-row items-center justify-between gap-4"
+          id="freight-result"
+        >
+          <div class="flex items-center gap-3">
+            <span aria-hidden="true" class="material-symbols-outlined text-3xl text-secondary">check_circle</span>
+            <div>
+              <span class="font-label-lg text-label-lg text-primary font-bold" id="quote-service"
+                >Estimated Carrier Transit: 1-2 Business Days</span
+              >
+              <p class="font-body-sm text-body-sm text-on-surface-variant" id="quote-details">
+                Origin: 187 Victory Dr, Forest City NC 28043
+              </p>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="text-right">
+              <div class="text-xs text-on-surface-variant font-label-sm uppercase">Estimated Freight</div>
+              <div class="font-metric-price text-metric-price text-secondary text-2xl font-black" id="quote-price">
+                $185.00
+              </div>
+            </div>
+            <button
+              class="bg-deal-yellow hover:bg-deal-yellow-soft text-primary font-label-md text-label-md font-bold px-4 py-2 rounded"
+              type="button"
+              id="freight-lock"
+            >
+              Lock Rate to Order
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Tab 2: Manifest Lookup -->
+      <div class="hidden space-y-6" id="tab-pane-lookup" role="tabpanel" data-tab-pane="lookup">
+        <div class="max-w-2xl">
+          <h3 class="font-headline-md text-headline-md text-primary font-bold">
+            Search Live Pallet Inventory by Manifest Number
+          </h3>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            Verify line-by-line itemization, UPCs, brand names, and condition grades before placing your deposit.
+          </p>
+        </div>
+        <form id="manifest-search-form" class="flex flex-col sm:flex-row gap-3 max-w-xl" novalidate>
+          <input
+            class="flex-1 px-4 py-2.5 border border-border-grid rounded text-body-md focus:border-secondary focus:outline-none"
+            id="manifest-input"
+            name="q"
+            maxlength="80"
+            autocomplete="off"
+            aria-label="Lot ID or product keyword"
+            placeholder="Enter Lot ID (e.g. 4821, 4829, or 'DeWalt')"
+            type="text"
+          />
+          <button
+            class="bg-secondary hover:bg-secondary/90 text-white font-label-lg text-label-lg font-bold px-6 py-2.5 rounded flex items-center justify-center gap-2"
+            type="submit"
+          >
+            <span aria-hidden="true" class="material-symbols-outlined text-lg">search</span> Search
+          </button>
+        </form>
+        <div
+          class="p-4 bg-surface-subtle rounded border border-border-grid font-body-sm text-body-sm"
+          id="lookup-preview"
+          aria-live="polite"
+        >
+          <span class="text-on-surface-variant"
+            >Try searching Lot <strong>4821</strong> for itemized power tools or <strong>4829</strong> for small kitchen
+            appliances.</span
+          >
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+<!-- Verified Owner Greeting Strip -->
+<section class="bg-surface-subtle border-y border-border-grid">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="flex items-center gap-4">
+      <div class="relative">
+        <div
+          class="w-12 h-12 rounded-full bg-primary-container text-white flex items-center justify-center font-bold text-lg shadow-sm border border-deal-yellow"
+        >
+          JM
+        </div>
+        <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-savings-green border-2 border-white rounded-full"></span>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="font-label-lg text-label-lg text-primary font-bold">Jeff's Direct Wholesale Floor Message</span>
+          <span class="bg-deal-yellow/20 text-primary text-xs px-2 py-0.5 rounded font-label-sm uppercase font-bold"
+            >Verified Owner</span
+          >
+        </div>
+        <p class="font-body-md text-body-md text-on-surface-variant italic">
+          "We cut out the wholesale brokers so flea market dealers, bin store owners, and online flippers make real,
+          verified profit. Order freight right here."
+        </p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3 shrink-0">
+      <a
+        class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-white rounded text-label-md font-semibold hover:bg-primary-container transition-colors shadow-sm"
+        href="<%= site.phoneHref %>"
+      >
+        <span aria-hidden="true" class="material-symbols-outlined text-sm">phone</span>
+        <%= site.phoneShort %>
+      </a>
+      <a
+        class="inline-flex items-center gap-2 px-4 py-2 bg-surface-container-lowest text-primary border border-border-grid rounded text-label-md font-semibold hover:bg-surface-subtle transition-colors"
+        href="mailto:<%= site.email %>"
+      >
+        <span aria-hidden="true" class="material-symbols-outlined text-sm">mail</span>
+        Email Jeff
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,30 @@
+<section class="<%= ui.pageNarrow %>">
+  <%- include('../partials/pageHeader', { heading: 'Quick Manifest Order Pad', intro: 'Re-order fast: enter lot numbers and pallet counts, then add them all to your wholesale order.' }) %>
+
+  <form method="post" action="/quick-order" class="<%= ui.panel %> p-6 space-y-4" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+    <% if (rowErrors._form) { %>
+      <%- include('../partials/formError', { message: rowErrors._form }) %>
+    <% } %>
+
+    <div class="grid grid-cols-[1fr_7rem] gap-3 font-label-md text-label-md text-on-surface font-semibold">
+      <span>Lot / Manifest #</span><span>Quantity</span>
+    </div>
+
+    <% for (let index = 1; index <= rowsShown; index += 1) { %>
+      <% const row = rows.find((entry) => entry.row === index); %>
+      <div>
+        <div class="grid grid-cols-[1fr_7rem] gap-3">
+          <input name="lotNumber" aria-label="Lot number, row <%= index %>" maxlength="20" autocomplete="off" placeholder="e.g. 4821" value="<%= row ? row.lotNumber : '' %>" class="<%= ui.input %>" />
+          <input name="quantity" aria-label="Quantity, row <%= index %>" inputmode="numeric" maxlength="2" placeholder="1" value="<%= row ? row.quantity : '' %>" class="<%= ui.input %>" />
+        </div>
+        <% if (rowErrors[index]) { %><p class="<%= ui.fieldError %>">Row <%= index %>: <%= rowErrors[index] %></p><% } %>
+      </div>
+    <% } %>
+
+    <button type="submit" class="<%= ui.btnGold %>">
+      <span aria-hidden="true" class="material-symbols-outlined text-lg">add_shopping_cart</span> Add Lots to Order
+    </button>
+  </form>
+</section>

@@ -1,0 +1,35 @@
+<h1 class="font-headline-lg text-headline-lg text-primary font-bold mb-6">Orders <span class="text-on-surface-variant font-body-md text-body-md">(<%= pagination.total %>)</span></h1>
+
+<form method="get" action="<%= base %>/orders" class="<%= ui.panel %> p-4 mb-6 grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+  <div><label class="<%= ui.label %>" for="o-q">Search</label><input id="o-q" name="q" value="<%= filters.q %>" class="<%= ui.input %>" placeholder="Order number, buyer, business or email" /></div>
+  <div><label class="<%= ui.label %>" for="o-status">Status</label>
+    <select id="o-status" name="status" class="<%= ui.select %>"><option value="">All statuses</option>
+      <% for (const s of statuses) { %><option value="<%= s %>" <%= filters.status === s ? 'selected' : '' %>><%= s %></option><% } %>
+    </select></div>
+  <div class="flex gap-2"><button class="<%= ui.btnNavy %>" type="submit">Filter</button><a href="<%= base %>/orders" class="<%= ui.btnOutline %>">Reset</a></div>
+</form>
+
+<%- include('../partials/bulk', { kind: 'orders', label: 'order', total: pagination.total, pageCount: rows.length, filters, extra: '<label class="flex items-center gap-2 font-body-sm text-body-sm"><input type="checkbox" name="restock" class="accent-secondary" /> Also put the pallets of these orders back on sale</label>' }) %>
+<div class="<%= ui.panel %> overflow-x-auto">
+  <table class="w-full text-left font-body-sm text-body-sm">
+    <thead class="bg-surface-subtle text-on-surface-variant font-label-sm text-label-sm uppercase">
+      <tr><th class="px-3 py-2 w-8"><input type="checkbox" data-bulk-all aria-label="Select all on this page" /></th><th class="px-3 py-2">Order</th><th class="px-3 py-2">Placed</th><th class="px-3 py-2">Buyer</th><th class="px-3 py-2">Lots</th><th class="px-3 py-2">Total</th><th class="px-3 py-2">Status</th><th class="px-3 py-2">Email to desk</th></tr>
+    </thead>
+    <tbody>
+      <% if (rows.length === 0) { %><tr><td colspan="8" class="px-3 py-6 text-center text-on-surface-variant">No orders match.</td></tr><% } %>
+      <% for (const order of rows) { %>
+        <tr class="border-t border-border-grid">
+          <td class="px-3 py-2"><input type="checkbox" name="ids" value="<%= order.id %>" form="bulk-form" data-bulk-row aria-label="Select" /></td>
+          <td class="px-3 py-2"><a href="<%= base %>/orders/<%= order.order_number %>" class="font-bold text-secondary hover:underline"><%= order.order_number %></a></td>
+          <td class="px-3 py-2 whitespace-nowrap"><%= when(order.created_at) %></td>
+          <td class="px-3 py-2"><%= order.full_name || 'Deleted account' %><div class="text-on-surface-variant"><%= order.business_name %></div></td>
+          <td class="px-3 py-2"><%= order.lots_ordered %></td>
+          <td class="px-3 py-2 font-semibold"><%= formatMoney(order.total_cents) %></td>
+          <td class="px-3 py-2"><span class="<%= chip(order.status) %>"><%= order.status %></span></td>
+          <td class="px-3 py-2"><% if (order.email_sent) { %><span class="<%= chip('sent') %>">sent</span><% } else if (order.email_status) { %><span class="<%= chip(order.email_status) %>"><%= order.email_status %></span><% } else { %><span class="<%= chip('grey') %>">no record</span><% } %></td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('../partials/pager') %>

@@ -1,0 +1,3 @@
+<% for (const option of options) { %>
+  <option value="<%= option.value %>" <%- String(option.value) === String(locals.selected) ? 'selected' : '' %>><%= option.label %></option>
+<% } %>

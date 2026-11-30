@@ -1,0 +1,18 @@
+<div class="inline-flex items-stretch border border-border-grid rounded overflow-hidden bg-white" data-qty-stepper data-lot-number="<%= lotNumber %>">
+  <button type="button" class="px-3 hover:bg-surface-container transition-colors" data-qty-step="-1" aria-label="Decrease quantity">
+    <span aria-hidden="true" class="material-symbols-outlined text-base">remove</span>
+  </button>
+  <input
+    type="number"
+    inputmode="numeric"
+    min="<%= min %>"
+    max="<%= max %>"
+    value="<%= quantity %>"
+    class="w-14 text-center font-label-lg text-label-lg border-x border-border-grid focus:outline-none"
+    data-qty-input
+    aria-label="Quantity"
+  />
+  <button type="button" class="px-3 hover:bg-surface-container transition-colors" data-qty-step="1" aria-label="Increase quantity">
+    <span aria-hidden="true" class="material-symbols-outlined text-base">add</span>
+  </button>
+</div>

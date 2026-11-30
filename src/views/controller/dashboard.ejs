@@ -1,0 +1,83 @@
+<%
+  const cards = [
+    { label: 'Pallets on sale', value: stats.lots.inStock, note: `${stats.lots.soldOut} sold out, ${stats.lots.total} in total`, href: base + '/pallets' },
+    { label: 'Orders', value: stats.orders.total, note: `${stats.orders.lastWeek} in the last 7 days, ${stats.orders.open} still "reserved"`, href: base + '/orders' },
+    { label: 'Order value', value: formatMoney(stats.orders.revenueCents), note: 'All orders except cancelled', href: base + '/orders' },
+    { label: 'Buyer accounts', value: stats.users.total - stats.users.deleted, note: `${stats.users.deleted} deleted, ${stats.subscribers.total} newsletter subscribers`, href: base + '/users' },
+  ];
+%>
+<h1 class="font-headline-lg text-headline-lg text-primary font-bold mb-6">Dashboard</h1>
+
+<% if (!health.configured) { %>
+  <div class="mb-6 p-4 rounded border border-error/30 bg-error-container text-on-error-container font-label-md text-label-md">
+    <strong>Order emails are NOT being sent</strong> because email is not set up yet.
+    <a class="underline font-bold" href="<%= base %>/settings">Open Settings</a> and save your email account, then use the Emails page to send a test.
+    Orders are still saved and will be emailed once it works<% if (health.waiting.length) { %> (<%= plural(health.waiting.length, 'order') %> waiting)<% } %>.
+  </div>
+<% } else if (health.waiting.length) { %>
+  <div class="mb-6 p-4 rounded border border-liquidation-amber/30 bg-liquidation-bg text-liquidation-amber font-label-md text-label-md">
+    <strong><%= plural(health.waiting.length, 'order') %></strong> still without a delivered email.
+    <a class="underline font-bold" href="<%= base %>/emails">Open Emails</a> to see why and resend.
+  </div>
+<% } %>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+  <% for (const card of cards) { %>
+    <a href="<%= card.href %>" class="<%= ui.panel %> p-5 hover:border-secondary transition-colors block">
+      <p class="font-label-md text-label-md text-on-surface-variant uppercase"><%= card.label %></p>
+      <p class="font-headline-lg text-headline-lg text-primary font-black mt-1"><%= card.value %></p>
+      <p class="font-body-sm text-body-sm text-on-surface-variant mt-1"><%= card.note %></p>
+    </a>
+  <% } %>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <section class="<%= ui.panel %> p-5">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Latest orders</h2>
+      <a href="<%= base %>/orders" class="font-label-md text-label-md text-secondary font-bold hover:underline">All orders</a>
+    </div>
+    <% if (recent.length === 0) { %><p class="font-body-sm text-body-sm text-on-surface-variant">No orders yet.</p><% } else { %>
+      <ul class="divide-y divide-border-grid/60">
+        <% for (const order of recent) { %>
+          <li class="py-2 flex flex-wrap items-center justify-between gap-2 font-body-sm text-body-sm">
+            <a href="<%= base %>/orders/<%= order.order_number %>" class="text-secondary font-bold hover:underline"><%= order.order_number %></a>
+            <span class="text-on-surface-variant"><%= order.business_name || order.full_name || 'Deleted account' %></span>
+            <span class="<%= chip(order.status) %>"><%= order.status %></span>
+            <span class="font-semibold"><%= formatMoney(order.total_cents) %></span>
+          </li>
+        <% } %>
+      </ul>
+    <% } %>
+  </section>
+
+  <section class="<%= ui.panel %> p-5">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Order email health</h2>
+      <a href="<%= base %>/emails" class="font-label-md text-label-md text-secondary font-bold hover:underline">Email records</a>
+    </div>
+    <dl class="grid grid-cols-3 gap-3 text-center">
+      <div class="p-3 rounded bg-savings-green-bg"><dt class="font-label-sm text-label-sm text-savings-green uppercase">Sent</dt><dd class="font-headline-md text-headline-md font-black text-savings-green"><%= health.totals.sent %></dd></div>
+      <div class="p-3 rounded bg-error-container"><dt class="font-label-sm text-label-sm text-on-error-container uppercase">Failed</dt><dd class="font-headline-md text-headline-md font-black text-on-error-container"><%= health.totals.failed %></dd></div>
+      <div class="p-3 rounded bg-liquidation-bg"><dt class="font-label-sm text-label-sm text-liquidation-amber uppercase">Skipped</dt><dd class="font-headline-md text-headline-md font-black text-liquidation-amber"><%= health.totals.skipped %></dd></div>
+    </dl>
+    <p class="font-body-sm text-body-sm text-on-surface-variant mt-3">
+      Emails go to <strong><%= health.mail.notifyTo %></strong>.
+      <% if (health.lastSent) { %>Last delivered: <%= when(health.lastSent.created_at) %>.<% } else { %>None delivered yet.<% } %>
+    </p>
+  </section>
+
+  <section class="<%= ui.panel %> p-5 lg:col-span-2">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Recent activity in this room</h2>
+      <a href="<%= base %>/activity" class="font-label-md text-label-md text-secondary font-bold hover:underline">Full log</a>
+    </div>
+    <% if (activity.length === 0) { %><p class="font-body-sm text-body-sm text-on-surface-variant">Nothing yet.</p><% } else { %>
+      <ul class="divide-y divide-border-grid/60 font-body-sm text-body-sm">
+        <% for (const entry of activity) { %>
+          <li class="py-2 flex flex-wrap gap-x-4 gap-y-1"><span class="text-on-surface-variant w-40 shrink-0"><%= when(entry.created_at) %></span><strong class="w-40 shrink-0"><%= entry.action %></strong><span class="break-words"><%= entry.detail %></span></li>
+        <% } %>
+      </ul>
+    <% } %>
+  </section>
+</div>

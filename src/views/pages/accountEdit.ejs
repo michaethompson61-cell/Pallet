@@ -1,0 +1,79 @@
+<%
+  const profileActive = activeForm === 'profile';
+  const passwordActive = activeForm === 'password';
+  const deleteActive = activeForm === 'delete';
+  const profileValues = profileActive && values.email !== undefined
+    ? values
+    : { fullName: user.full_name, businessName: user.business_name, email: user.email, phone: user.phone };
+%>
+<section class="<%= ui.page %>">
+  <%- include('../partials/pageHeader', { heading: 'Edit Account', intro: 'Update your details, change your password, or delete your account.', actionHref: '/reseller-account', actionLabel: 'Back to My Account' }) %>
+
+  <div class="<%= ui.twoPanels %>">
+    <!-- Profile -->
+    <form method="post" action="/reseller-account/edit" class="<%= ui.panel %> p-6 space-y-4" id="profile" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <h2 class="font-headline-md text-headline-md text-primary font-bold">Account Details</h2>
+
+      <% if (profileActive && errors._form) { %>
+        <%- include('../partials/formError', { message: errors._form }) %>
+      <% } %>
+
+      <%- include('../partials/field', { id: 'edit-name', name: 'fullName', label: 'Full name', value: profileValues.fullName, error: profileActive ? errors.fullName : '', attrs: 'autocomplete="name" maxlength="100" required' }) %>
+      <%- include('../partials/field', { id: 'edit-business', name: 'businessName', label: 'Business name', value: profileValues.businessName, error: profileActive ? errors.businessName : '', attrs: 'autocomplete="organization" maxlength="120" required' }) %>
+      <%- include('../partials/field', { id: 'edit-email', name: 'email', label: 'Business email (used to sign in)', type: 'email', value: profileValues.email, error: profileActive ? errors.email : '', attrs: 'autocomplete="email" maxlength="254" required' }) %>
+      <%- include('../partials/field', { id: 'edit-phone', name: 'phone', label: 'Phone', type: 'tel', value: profileValues.phone, error: profileActive ? errors.phone : '', attrs: 'autocomplete="tel" maxlength="20" required' }) %>
+      <%- include('../partials/field', { id: 'edit-current-password', name: 'currentPassword', label: 'Current password (only needed if you change your email)', type: 'password', value: '', error: profileActive ? errors.currentPassword : '', attrs: 'autocomplete="current-password" maxlength="128"' }) %>
+      <button type="submit" class="<%= ui.btnGold %> w-full">Save Changes</button>
+    </form>
+
+    <!-- Password -->
+    <form method="post" action="/reseller-account/password" class="<%= ui.panel %> p-6 space-y-4" id="password" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <h2 class="font-headline-md text-headline-md text-primary font-bold">Change Password</h2>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">You will stay signed in here; all your other devices will be signed out.</p>
+
+      <% if (passwordActive && errors._form) { %>
+        <%- include('../partials/formError', { message: errors._form }) %>
+      <% } %>
+
+      <%- include('../partials/field', { id: 'pw-current', name: 'currentPassword', label: 'Current password', type: 'password', value: '', error: passwordActive ? errors.currentPassword : '', attrs: 'autocomplete="current-password" maxlength="128" required' }) %>
+      <%- include('../partials/field', { id: 'pw-new', name: 'password', label: 'New password (10+ characters)', type: 'password', value: '', error: passwordActive ? errors.password : '', attrs: 'autocomplete="new-password" minlength="10" maxlength="128" required' }) %>
+      <%- include('../partials/field', { id: 'pw-confirm', name: 'confirmPassword', label: 'Confirm new password', type: 'password', value: '', error: passwordActive ? errors.confirmPassword : '', attrs: 'autocomplete="new-password" maxlength="128" required' }) %>
+      <button type="submit" class="<%= ui.btnNavy %> w-full">Change Password</button>
+    </form>
+  </div>
+
+  <!-- Delete -->
+  <form method="post" action="/reseller-account/delete" class="<%= ui.panel %> border-error p-6 space-y-4 mt-gutter-desktop" id="delete-account" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <h2 class="font-headline-md text-headline-md text-error font-bold">Delete Account</h2>
+    <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+      This permanently deletes your B2B account and signs you out on every device. You will not be able to sign in again
+      or recover it, and your cart will be emptied.
+      <% if (orderCount > 0) { %>
+        You have <strong><%= orderCount %> order<%= orderCount === 1 ? '' : 's' %></strong> on file. They stay with the wholesale desk as business
+        records, without your name, business, phone or email, and any reserved pallets are not cancelled automatically.
+        Call the wholesale desk first if you need to change an open order.
+      <% } %>
+    </p>
+
+    <% if (deleteActive && errors._form) { %>
+      <%- include('../partials/formError', { message: errors._form }) %>
+    <% } %>
+
+    <div class="max-w-md">
+      <%- include('../partials/field', { id: 'delete-password', name: 'password', label: 'Enter your password to confirm', type: 'password', value: '', error: deleteActive ? errors.password : '', attrs: 'autocomplete="current-password" maxlength="128" required' }) %>
+    </div>
+
+    <div>
+      <label class="flex items-start gap-3 font-body-md text-body-md text-on-surface cursor-pointer">
+        <input type="checkbox" name="confirm" value="yes" class="mt-1 accent-secondary" required />
+        <span>I understand that deleting my account cannot be undone.</span>
+      </label>
+      <% if (deleteActive && errors.confirm) { %><p class="<%= ui.fieldError %>"><%= errors.confirm %></p><% } %>
+    </div>
+
+    <button type="submit" class="<%= ui.btnDanger %>">Delete My Account</button>
+  </form>
+</section>

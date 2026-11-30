@@ -1,0 +1,17 @@
+<!-- Shell only. The manifest content is fetched from /manifests/lots/:lotNumber/preview and placed in the panel. -->
+<div
+  class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4"
+  id="manifest-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Itemized manifest details"
+  data-modal
+>
+  <div
+    class="bg-white rounded-lg shadow-2xl max-w-3xl w-full max-h-[870px] flex flex-col overflow-hidden"
+    data-modal-panel
+    tabindex="-1"
+  >
+    <p class="p-8 text-center text-on-surface-variant font-body-md text-body-md">Loading manifest...</p>
+  </div>
+</div>

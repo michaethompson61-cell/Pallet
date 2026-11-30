@@ -1,0 +1,37 @@
+<!-- Walmart Business Style Category Navigation Tiles -->
+<section class="max-w-7xl mx-auto px-6 py-12 w-full">
+  <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+    <div>
+      <span class="font-label-sm text-label-sm text-secondary font-bold tracking-wider uppercase"
+        >Procurement By Department</span
+      >
+      <h2 class="font-headline-lg text-headline-lg text-primary mt-1">Wholesale Inventory Categories</h2>
+    </div>
+    <p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+      Select a division to filter itemized manifests, shelf-pull lots, and direct unmanifested shrink-wrapped gaylords.
+    </p>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+  <% for (const division of divisions) { %>
+    <% const isTruckload = division.slug === 'truckloads'; %>
+    <a
+      class="group bg-surface-container-lowest p-4 rounded border border-border-grid hover:border-secondary hover:shadow-md transition-all flex flex-col justify-between<%= isTruckload ? ' bg-gradient-to-b from-deal-yellow/5 to-transparent' : '' %>"
+      href="/pallet-lots?division=<%= division.slug %>"
+    >
+      <div class="space-y-3">
+        <div class="w-10 h-10 rounded flex items-center justify-center transition-colors <%= isTruckload ? 'bg-deal-yellow/20 text-primary group-hover:bg-deal-yellow group-hover:text-primary' : 'bg-surface-container text-secondary group-hover:bg-secondary group-hover:text-white' %>">
+          <span aria-hidden="true" class="material-symbols-outlined text-2xl"><%= division.icon %></span>
+        </div>
+        <div>
+          <h3 class="font-label-lg text-label-lg text-primary group-hover:text-secondary transition-colors font-bold"><%= division.name %></h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5"><%= division.blurb %></p>
+        </div>
+      </div>
+      <div class="mt-4 flex items-center justify-between text-xs font-bold <%= isTruckload ? 'text-liquidation-amber' : 'text-savings-green' %>">
+        <span><%= division.lotCount %> <%= isTruckload ? 'Loads Ready' : 'Lots Active' %></span>
+        <span aria-hidden="true" class="material-symbols-outlined text-xs">arrow_forward</span>
+      </div>
+    </a>
+  <% } %>
+</div>
+</section>

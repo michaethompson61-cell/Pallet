@@ -1,0 +1,72 @@
+<h1 class="font-headline-lg text-headline-lg text-primary font-bold mb-2">Categories</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 max-w-3xl">
+  These are the categories customers see in the top menu and on the category pages. Hide one to take it off the site without losing its pallets.
+  The keywords help the Facebook post reader pick the right category: list the words that appear in posts for that category, separated by commas.
+</p>
+
+<% const esc = (x) => String(x ?? ''); %>
+
+<section class="<%= ui.panel %> p-6 mb-8">
+  <h2 class="font-headline-sm text-headline-sm text-primary font-bold mb-4">Add a category</h2>
+  <form method="post" action="<%= base %>/categories" class="grid grid-cols-1 md:grid-cols-2 gap-4" data-confirm="Add this category to the site?" data-confirm-button="Yes, add it">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <div><label class="<%= ui.label %>" for="new-name">Name shown to customers</label><input id="new-name" name="name" maxlength="60" required value="<%= esc(adding ? values.name : '') %>" class="<%= ui.input %>" />
+      <% if (adding && errors.name) { %><p class="<%= ui.fieldError %>"><%= errors.name %></p><% } %></div>
+    <div><label class="<%= ui.label %>" for="new-slug">Web address (optional)</label><input id="new-slug" name="slug" maxlength="60" value="<%= esc(adding ? values.slug : '') %>" placeholder="created from the name" class="<%= ui.input %>" />
+      <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Shown as /category/<em>address</em>. Letters, numbers and dashes.</p>
+      <% if (adding && errors.slug) { %><p class="<%= ui.fieldError %>"><%= errors.slug %></p><% } %></div>
+    <div class="md:col-span-2"><label class="<%= ui.label %>" for="new-blurb">Short description (optional)</label><input id="new-blurb" name="blurb" maxlength="200" value="<%= esc(adding ? values.blurb : '') %>" class="<%= ui.input %>" /></div>
+    <div><label class="<%= ui.label %>" for="new-icon">Icon (Material Symbols name)</label><input id="new-icon" name="icon" maxlength="40" value="<%= esc(adding && values.icon ? values.icon : 'inventory_2') %>" class="<%= ui.input %>" />
+      <% if (adding && errors.icon) { %><p class="<%= ui.fieldError %>"><%= errors.icon %></p><% } %></div>
+    <div><label class="<%= ui.label %>" for="new-sort">Position in the menu</label><input id="new-sort" name="sort" inputmode="numeric" value="<%= esc(adding && values.sort ? values.sort : '10') %>" class="<%= ui.input %>" /></div>
+    <div class="md:col-span-2"><label class="<%= ui.label %>" for="new-keywords">Detection keywords</label><textarea id="new-keywords" name="keywords" rows="2" class="<%= ui.input %>" placeholder="drill, saw, dewalt"><%= esc(adding ? values.keywords : '') %></textarea></div>
+    <label class="flex items-center gap-2 font-label-md text-label-md font-semibold"><input type="checkbox" name="visible" class="accent-secondary" checked /> Show to customers</label>
+    <div><button type="submit" class="<%= ui.btnGold %>">Add category</button></div>
+  </form>
+</section>
+
+<div class="space-y-6">
+  <% for (const category of categories) { %>
+    <section class="<%= ui.panel %> p-6 space-y-4 <%= category.visible ? '' : 'opacity-75' %>" id="cat-<%= category.slug %>">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-headline-sm text-headline-sm text-primary font-bold"><%= category.name %></h2>
+          <p class="font-body-sm text-body-sm text-on-surface-variant">
+            /category/<%= category.slug %> &middot; <%= category.lots %> pallet(s) &middot;
+            <% if (category.visible) { %><span class="<%= chip('sent') %>">shown</span><% } else { %><span class="<%= chip('grey') %>">hidden</span><% } %>
+          </p>
+        </div>
+        <a href="<%= base %>/pallets?division=<%= category.slug %>" class="<%= ui.btnOutline %> !py-2">See its pallets</a>
+      </div>
+
+      <% const editing = locals.editingSlug === category.slug; %>
+      <form method="post" action="<%= base %>/categories/<%= category.slug %>" class="grid grid-cols-1 md:grid-cols-2 gap-4" data-confirm="Save the changes to &quot;<%= category.name %>&quot;? Customers see them straight away." data-confirm-button="Yes, save">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+        <div><label class="<%= ui.label %>">Name shown to customers</label><input name="name" maxlength="60" required value="<%= esc(category.name) %>" class="<%= ui.input %>" /></div>
+        <div><label class="<%= ui.label %>">Icon (Material Symbols name)</label><input name="icon" maxlength="40" value="<%= esc(category.icon) %>" class="<%= ui.input %>" /></div>
+        <div class="md:col-span-2"><label class="<%= ui.label %>">Short description</label><input name="blurb" maxlength="200" value="<%= esc(category.blurb) %>" class="<%= ui.input %>" /></div>
+        <div><label class="<%= ui.label %>">Position in the menu</label><input name="sort" inputmode="numeric" value="<%= esc(category.sort_order) %>" class="<%= ui.input %>" /></div>
+        <div><label class="<%= ui.label %>">Detection keywords</label><input name="keywords" value="<%= esc(category.keywords) %>" class="<%= ui.input %>" /></div>
+        <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
+          <label class="flex items-center gap-2 font-label-md text-label-md font-semibold"><input type="checkbox" name="visible" class="accent-secondary" <%= category.visible ? 'checked' : '' %> /> Show to customers</label>
+          <button type="submit" class="<%= ui.btnNavy %>">Save changes</button>
+        </div>
+      </form>
+
+      <details class="border-t border-border-grid pt-4">
+        <summary class="font-label-md text-label-md font-bold text-error cursor-pointer">Delete this category</summary>
+        <form method="post" action="<%= base %>/categories/<%= category.slug %>/delete" class="mt-3 space-y-3" data-confirm="Delete &quot;<%= category.name %>&quot;? <%= category.lots ? `Its ${category.lots} pallet(s) will be moved to the category you choose.` : 'It has no pallets.' %> This cannot be undone." data-confirm-word="DELETE" data-confirm-button="Delete category">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <% if (category.lots > 0) { %>
+            <label class="<%= ui.label %>">Move its <%= category.lots %> pallet(s) to</label>
+            <select name="moveTo" required class="<%= ui.select %>">
+              <option value="">Choose a category...</option>
+              <% for (const other of categories.filter((c) => c.slug !== category.slug)) { %><option value="<%= other.slug %>"><%= other.name %></option><% } %>
+            </select>
+          <% } %>
+          <button type="submit" class="<%= ui.btnDanger %>">Delete category</button>
+        </form>
+      </details>
+    </section>
+  <% } %>
+</div>

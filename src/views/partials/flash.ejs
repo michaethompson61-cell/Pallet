@@ -1,0 +1,13 @@
+<% if (flash) { %>
+  <% const tones = {
+    success: 'bg-savings-green-bg text-savings-green border-savings-green/20',
+    error: 'bg-error-container text-on-error-container border-error/20',
+    info: 'bg-surface-container text-primary border-secondary/20',
+  }; %>
+  <div class="max-w-7xl mx-auto px-6 pt-6 w-full">
+    <div class="flex items-center gap-3 p-4 rounded border font-label-md text-label-md font-semibold <%= tones[flash.tone] || tones.info %>" role="status">
+      <span aria-hidden="true" class="material-symbols-outlined"><%= { error: 'error', info: 'info' }[flash.tone] || 'check_circle' %></span>
+      <span><%= flash.message %></span>
+    </div>
+  </div>
+<% } %>

@@ -1,0 +1,128 @@
+<% const truckload = lot.isTruckload; %>
+<section class="<%= ui.page %>" data-lot-page>
+  <a href="/pallet-lots" class="inline-flex items-center gap-1 text-secondary font-label-md text-label-md font-bold hover:underline mb-6">
+    <span aria-hidden="true" class="material-symbols-outlined text-base">arrow_back</span> All Pallet Lots
+  </a>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-desktop">
+    <!-- Gallery -->
+    <div class="space-y-3" data-gallery>
+      <div class="relative bg-surface-subtle border border-border-grid rounded overflow-hidden aspect-[4/3]">
+        <a href="<%= lot.breakdownUrl %>" class="block w-full h-full" aria-label="See every item and its price on this pallet">
+          <img
+            alt="<%= lot.shortTitle %>"
+            class="w-full h-full object-cover"
+            src="<%= imageUrl(lot.gallery[0], 1600) %>"
+            data-gallery-main
+            data-fallback="/images/placeholder.svg"
+          />
+        </a>
+        <a
+          href="<%= imageUrl(lot.gallery[0], 3840) %>"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="absolute bottom-2 right-2 bg-black/75 text-white text-[11px] px-2 py-1 rounded flex items-center gap-1 font-label-sm hover:bg-black"
+          data-gallery-full
+        >
+          <span aria-hidden="true" class="material-symbols-outlined text-[14px]">open_in_full</span> View full size
+        </a>
+      </div>
+
+      <% if (lot.gallery.length > 1) { %>
+        <div class="grid grid-cols-4 gap-3">
+          <% lot.gallery.forEach((photo, index) => { %>
+            <button
+              type="button"
+              class="border-2 rounded overflow-hidden aspect-[4/3] bg-surface-subtle <%= index === 0 ? 'border-secondary' : 'border-border-grid hover:border-secondary' %>"
+              data-gallery-thumb
+              data-large="<%= imageUrl(photo, 1600) %>"
+              data-full="<%= imageUrl(photo, 3840) %>"
+              aria-label="Show photo <%= index + 1 %>"
+            >
+              <img alt="" class="w-full h-full object-cover" src="<%= imageUrl(photo, 400) %>" loading="lazy" data-fallback="/images/placeholder.svg" />
+            </button>
+          <% }) %>
+        </div>
+      <% } %>
+
+      <% if (lot.video) { %>
+        <video class="w-full rounded border border-border-grid bg-black" controls preload="none" src="<%= lot.video %>"></video>
+      <% } %>
+    </div>
+
+    <!-- Details -->
+    <div class="space-y-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="<%= ui.lotBadge %>"><%= lot.badgeLabel %></span>
+        <% if (lot.hasCondition) { %><span class="<%= conditionToneClasses[lot.conditionTone] %> font-bold text-[10px] px-2 py-0.5 rounded uppercase"><%= lot.conditionLabel %></span><% } %>
+        <% if (!truckload && lot.hasSavings) { %>
+          <span class="bg-savings-green-bg text-savings-green text-xs font-bold px-2 py-0.5 rounded border border-savings-green/20"><%= lot.savings %>% OFF MSRP</span>
+        <% } %>
+        <% if (lot.ribbon) { %>
+          <span class="bg-deal-yellow text-primary font-bold text-[10px] uppercase px-2 py-0.5 rounded font-label-sm tracking-wider"><%= lot.ribbon %></span>
+        <% } %>
+      </div>
+
+      <h1 class="font-headline-lg text-headline-lg text-primary font-bold"><%= lot.title %></h1>
+
+      <% if (lot.hasLocation || lot.hasUnits) { %>
+        <p class="flex items-center gap-1 text-on-surface-variant font-body-md text-body-md">
+          <span aria-hidden="true" class="material-symbols-outlined text-base text-secondary"><%= lot.locationIcon %></span>
+          <%= [lot.location, lot.unitsLabel].filter(Boolean).join(' • ') %>
+        </p>
+      <% } %>
+
+      <%- include('../partials/lotPrice', { lot, size: 'page' }) %>
+
+      <% if (lot.inStock && !lot.hasPrice) { %>
+        <p class="p-4 bg-surface-subtle text-primary font-label-md text-label-md font-bold rounded border border-border-grid">The price for this pallet has not been set yet. Call Jeff and he will give you the price.</p>
+      <% } else if (lot.inStock) { %>
+        <div class="flex flex-wrap items-center gap-3" data-lot-panel>
+          <% if (lot.stock > 1) { %>
+            <%- include('../partials/qtyStepper', { lotNumber: lot.lotNumber, quantity: lot.minOrder, min: lot.minOrder, max: lot.stock }) %>
+          <% } %>
+          <button
+            type="button"
+            class="<%= ui.btnGold %> flex-1 shadow-sm"
+            data-add-to-order
+            data-lot-number="<%= lot.lotNumber %>"
+            data-quantity-input="[data-lot-panel] [data-qty-input]"
+          >
+            <span aria-hidden="true" class="material-symbols-outlined text-lg"><%= lot.addIcon %></span>
+            <%= lot.addLabel %>
+          </button>
+        </div>
+        <p class="font-body-sm text-body-sm text-on-surface-variant"><%= lot.stock %> available. Pallets stay reserved for <%= site.reservationMinutes %> minutes after you add them.</p>
+      <% } else { %>
+        <p class="p-4 bg-liquidation-bg text-liquidation-amber font-label-md text-label-md font-bold rounded border border-liquidation-amber/30">This lot has been reserved by another buyer.</p>
+      <% } %>
+
+      <a class="<%= ui.btnNavy %> w-full" href="<%= site.phoneHref %>">
+        <span aria-hidden="true" class="material-symbols-outlined text-base">call</span> Speak with Jeff on Freight
+      </a>
+    </div>
+  </div>
+
+  <!-- Manifest (only when the pallet has an item list) -->
+  <% if (lines.length > 0) { %>
+  <div class="<%= ui.panel %> mt-10 overflow-hidden">
+    <div class="bg-surface-subtle border-b border-border-grid p-4 flex flex-wrap items-center justify-between gap-3">
+      <h2 class="font-headline-md text-headline-md text-primary font-bold">Itemized Manifest</h2>
+      <div class="flex flex-wrap items-center gap-3">
+        <a class="<%= ui.btnGold %> !py-2" href="<%= lot.breakdownUrl %>">
+          <span aria-hidden="true" class="material-symbols-outlined text-base">receipt_long</span> See every item &amp; price
+        </a>
+        <a class="<%= ui.downloadLink %>" href="<%= lot.manifestCsvUrl %>">
+          <span aria-hidden="true" class="material-symbols-outlined text-base">file_download</span> Download (.CSV)
+        </a>
+        <a class="<%= ui.downloadLink %>" href="<%= lot.manifestPdfUrl %>">
+          <span aria-hidden="true" class="material-symbols-outlined text-base">picture_as_pdf</span> Download (PDF)
+        </a>
+      </div>
+    </div>
+    <div class="p-4 overflow-x-auto font-body-sm text-body-sm">
+      <%- include('../partials/manifestTable', { lines, remaining }) %>
+    </div>
+  </div>
+  <% } %>
+</section>

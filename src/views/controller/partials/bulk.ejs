@@ -1,0 +1,17 @@
+<%
+  // kind: the list ("pallets", "orders", ...). label: how one record is called. total: records matching the current filter.
+  // pageCount: records on this page. filters: values to repeat so "select all that match" means the same list. extra: extra form controls.
+  const hidden = Object.entries(locals.filters || {}).filter(([, value]) => typeof value === 'string' && value !== '');
+%>
+<form id="bulk-form" method="post" action="<%= base %>/bulk/<%= kind %>/delete"
+  class="<%= ui.panel %> p-3 mb-3 flex flex-wrap items-center gap-x-4 gap-y-2"
+  data-bulk data-label="<%= label %>" data-total="<%= total %>" data-page-count="<%= pageCount %>"
+  data-confirm="Permanently delete the selected <%= label %>(s)? This cannot be undone." data-confirm-word="DELETE" data-confirm-button="Delete them">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  <input type="hidden" name="scope" value="" data-bulk-scope />
+  <% for (const [name, value] of hidden) { %><input type="hidden" name="<%= name %>" value="<%= value %>" /><% } %>
+  <span class="font-label-md text-label-md text-on-surface-variant" data-bulk-status aria-live="polite">Tick rows to delete several at once.</span>
+  <button type="button" class="hidden font-label-md text-label-md font-bold text-secondary underline" data-bulk-all-matching>Select all <%= total %> that match</button>
+  <%- locals.extra || '' %>
+  <button type="submit" class="<%= ui.btnDanger %> !py-1.5 ml-auto" data-bulk-submit disabled>Delete selected</button>
+</form>

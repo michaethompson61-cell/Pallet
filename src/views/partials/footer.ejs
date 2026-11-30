@@ -1,0 +1,87 @@
+<%
+  const guarantees = [
+    { icon: 'local_shipping', title: 'Nationwide Freight Network', text: 'LTL & FTL pallet shipping with liftgate' },
+    { icon: 'description', title: '100% Itemized Manifests', text: 'UPC, MSRP, and condition validation' },
+  ];
+%>
+<footer class="w-full bg-primary text-on-primary border-t-4 border-deal-yellow mt-12">
+  <div class="bg-primary-container text-on-primary py-space-xl border-b border-on-primary/10">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-space-xl">
+      <% for (const item of guarantees) { %>
+        <div class="flex items-center gap-space-md">
+          <span aria-hidden="true" class="material-symbols-outlined text-[36px] text-deal-yellow"><%= item.icon %></span>
+          <div>
+            <h4 class="font-label-lg text-label-lg font-bold"><%= item.title %></h4>
+            <p class="font-body-sm text-body-sm text-on-primary-container"><%= item.text %></p>
+          </div>
+        </div>
+      <% } %>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-space-2xl">
+    <div class="lg:col-span-2 space-y-space-md">
+      <div class="flex items-center gap-space-sm">
+        <span aria-hidden="true" class="material-symbols-outlined text-deal-yellow text-[28px]">storefront</span
+        ><span class="font-headline-sm text-headline-sm uppercase tracking-tight">Jeff's Mega Store</span>
+      </div>
+      <div class="space-y-1 font-body-sm text-body-sm text-surface-container-high">
+        <div class="flex items-center gap-space-xs">
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-deal-yellow shrink-0">call</span
+          ><span>Direct Wholesale Line: <%= site.phoneDisplay %></span>
+        </div>
+        <div class="flex items-center gap-space-xs">
+          <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-deal-yellow shrink-0">mail</span><span><%= site.email %></span>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-start-5">
+      <h3 class="font-label-lg text-label-lg text-deal-yellow uppercase tracking-wider mb-space-md">
+        VIP Pallet Drops
+      </h3>
+      <p class="font-body-sm text-body-sm text-on-primary-container mb-space-md">
+        Receive instantaneous text &amp; email alerts whenever unmanifested truckloads arrive at the Forest City depot.
+      </p>
+      <form id="subscribe-form" class="flex flex-col gap-space-xs" novalidate>
+        <input
+          class="w-full px-space-md py-2 bg-primary-container border border-border-grid rounded text-on-primary font-body-sm text-body-sm placeholder-outline focus:outline-none focus:border-deal-yellow"
+          placeholder="business@reseller.com"
+          name="email"
+          autocomplete="email"
+          aria-label="Business email"
+          maxlength="254"
+          required
+          type="email"
+        /><button
+          class="bg-deal-yellow hover:bg-deal-yellow-soft text-primary font-label-md text-label-md font-bold py-2 rounded transition-colors uppercase tracking-wider"
+          type="submit"
+        >
+          Subscribe To Lot Alerts
+        </button>
+        <p
+          id="subscribe-status"
+          class="hidden font-body-sm text-body-sm text-deal-yellow font-semibold"
+          role="status"
+        ></p>
+      </form>
+      <div class="mt-space-sm flex items-center gap-space-xs text-[11px] text-on-primary-container">
+        <span aria-hidden="true" class="material-symbols-outlined text-[14px] text-savings-green">lock</span
+        ><span>Strictly confidential wholesale dispatch.</span>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-on-primary/10 bg-primary/95">
+    <div
+      class="max-w-7xl mx-auto px-6 py-space-md flex flex-col md:flex-row items-center justify-between gap-space-sm font-body-sm text-body-sm text-on-primary-container"
+    >
+      <div>
+        © <%= new Date().getFullYear() %> Jeff's Mega Store at Flea Town USA. All Wholesale Rights Reserved. Designated brands are property of
+        their respective trademark holders.
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-space-lg gap-y-space-xs">
+        <a class="hover:text-deal-yellow transition-colors" href="<%= paths['freight-policies'] %>">Freight Policies</a
+        ><a class="hover:text-deal-yellow transition-colors" href="<%= paths['manifest-download'] %>">Manifest Terms</a
+        ><a class="hover:text-deal-yellow transition-colors" href="<%= paths['quick-order'] %>">Re-Order Pad: Quick Manifest #</a>
+      </div>
+    </div>
+  </div>
+</footer>

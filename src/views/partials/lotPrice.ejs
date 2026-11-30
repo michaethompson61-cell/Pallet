@@ -1,0 +1,33 @@
+<%
+  // The price breakdown is shown on the lot card (small) and on the lot page (larger).
+  const sizes = {
+    card: { box: 'p-3 space-y-1.5', row: 'text-xs', total: 'pt-1', label: 'font-label-md text-label-md', price: 'text-xl' },
+    page: { box: 'p-4 space-y-2', row: 'text-sm', total: 'pt-2', label: 'font-label-lg text-label-lg', price: 'text-2xl' },
+  };
+  const look = sizes[size];
+%>
+<div class="bg-surface-subtle <%= look.box %> rounded border border-border-grid/50">
+  <% if (lot.hasMsrp) { %>
+    <div class="flex items-center justify-between <%= look.row %>">
+      <span class="text-on-surface-variant"><%= lot.msrpLabel %></span>
+      <span class="line-through text-outline font-semibold"><%= lot.msrp %></span>
+    </div>
+  <% } %>
+  <% if (lot.averageValue) { %>
+    <div class="flex items-center justify-between <%= look.row %>">
+      <span class="text-on-surface-variant"><%= lot.averageLabel %></span>
+      <span class="font-bold <%= lot.isTruckload ? 'text-savings-green' : 'text-primary' %>"><%= lot.averageValue %></span>
+    </div>
+  <% } %>
+  <% if (lot.hasPrice) { %>
+    <div class="flex items-center justify-between <%= look.total %> <%= lot.hasMsrp || lot.averageValue ? 'border-t border-border-grid' : '' %>">
+      <span class="<%= look.label %> text-primary font-bold"><%= lot.priceLabel %></span>
+      <span class="font-metric-price text-metric-price text-primary font-black <%= look.price %>"><%= lot.price %></span>
+    </div>
+  <% } else { %>
+    <div class="flex items-center justify-between gap-2 <%= look.row %>">
+      <span class="text-on-surface-variant">Price not set yet</span>
+      <a class="font-bold text-secondary hover:underline" href="<%= site.phoneHref %>">Call for the price</a>
+    </div>
+  <% } %>
+</div>

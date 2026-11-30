@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <title><%= title %></title>
+    <meta name="csrf-token" content="<%= csrfToken %>" />
+    <% if (locals.refreshSeconds) { %><meta http-equiv="refresh" content="<%= refreshSeconds %>" /><% } %>
+    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
+    <link rel="stylesheet" href="<%= assetUrl('/css/app.css') %>" />
+  </head>
+  <body class="bg-surface font-body-md text-on-surface antialiased min-h-screen">
+    <% if (section !== 'login') { %>
+      <% const items = [['dashboard', '', 'Dashboard'], ['pallets', '/pallets', 'Pallets'], ['categories', '/categories', 'Categories'], ['orders', '/orders', 'Orders'], ['emails', '/emails', 'Emails'], ['users', '/users', 'Users'], ['subscribers', '/subscribers', 'Subscribers'], ['settings', '/settings', 'Settings'], ['activity', '/activity', 'Activity']]; %>
+      <header class="bg-primary text-on-primary border-b-4 border-deal-yellow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a href="<%= base %>" class="font-headline-sm text-headline-sm font-bold text-deal-yellow whitespace-nowrap">Controller's Room</a>
+          <nav class="flex flex-wrap gap-1" aria-label="Controller's Room">
+            <% for (const [key, path, label] of items) { %>
+              <a href="<%= base + path %>" class="px-3 py-1.5 rounded font-label-md text-label-md font-semibold <%= section === key ? 'bg-deal-yellow text-primary' : 'text-on-primary hover:bg-primary-container' %>" <%- section === key ? 'aria-current="page"' : '' %>><%= label %></a>
+            <% } %>
+          </nav>
+          <div class="ml-auto flex items-center gap-3">
+            <a href="/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="font-label-md text-label-md text-on-primary hover:text-deal-yellow">View store</a>
+            <form method="post" action="<%= base %>/logout">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+              <button type="submit" class="px-3 py-1.5 rounded border border-on-primary/40 font-label-md text-label-md font-semibold hover:bg-primary-container">Sign out</button>
+            </form>
+          </div>
+        </div>
+      </header>
+    <% } %>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 w-full">
+      <%- include('partials/flash') %>
+      <%- body %>
+    </main>
+
+    <script type="module" src="<%= assetUrl('/js/controller/main.js') %>"></script>
+  </body>
+</html>

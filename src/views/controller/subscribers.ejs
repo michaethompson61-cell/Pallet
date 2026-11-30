@@ -1,0 +1,26 @@
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+  <h1 class="font-headline-lg text-headline-lg text-primary font-bold">Newsletter subscribers <span class="text-on-surface-variant font-body-md text-body-md">(<%= pagination.total %>)</span></h1>
+  <a href="<%= base %>/subscribers.csv" class="<%= ui.btnOutline %>">Download CSV</a>
+</div>
+<%- include('partials/bulk', { kind: 'subscribers', label: 'subscriber', total: pagination.total, pageCount: rows.length }) %>
+<div class="<%= ui.panel %> overflow-x-auto">
+  <table class="w-full text-left font-body-sm text-body-sm">
+    <thead class="bg-surface-subtle text-on-surface-variant font-label-sm text-label-sm uppercase"><tr><th class="px-3 py-2 w-8"><input type="checkbox" data-bulk-all aria-label="Select all on this page" /></th><th class="px-3 py-2">Email</th><th class="px-3 py-2">Subscribed</th><th class="px-3 py-2"></th></tr></thead>
+    <tbody>
+      <% if (rows.length === 0) { %><tr><td colspan="4" class="px-3 py-6 text-center text-on-surface-variant">No subscribers yet.</td></tr><% } %>
+      <% for (const s of rows) { %>
+        <tr class="border-t border-border-grid">
+          <td class="px-3 py-2"><input type="checkbox" name="ids" value="<%= s.id %>" form="bulk-form" data-bulk-row aria-label="Select" /></td>
+          <td class="px-3 py-2 break-all"><%= s.email %></td>
+          <td class="px-3 py-2 whitespace-nowrap"><%= when(s.created_at) %></td>
+          <td class="px-3 py-2 text-right">
+            <form method="post" action="<%= base %>/subscribers/<%= s.id %>/delete" data-confirm="Remove <%= s.email %> from the newsletter list?" data-confirm-word="DELETE" data-confirm-button="Remove subscriber">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>" /><button type="submit" class="px-3 py-1.5 rounded border border-error/40 text-error font-label-sm text-label-sm font-bold hover:bg-error-container">Remove</button>
+            </form>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('partials/pager') %>

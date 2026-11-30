@@ -1,0 +1,76 @@
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+  <div>
+    <a href="<%= base %>/pallets" class="font-label-md text-label-md text-secondary font-bold hover:underline">&larr; All pallets</a>
+    <h1 class="font-headline-lg text-headline-lg text-primary font-bold">Import pallets from a folder</h1>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+  <section class="<%= ui.panel %> p-6 space-y-5 lg:col-span-2">
+    <div class="space-y-3 font-body-md text-body-md">
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold">How to prepare the folder</h2>
+      <ol class="list-decimal pl-5 space-y-2">
+        <li>Create a folder. Put <strong>pallets.csv</strong> in it (one row per pallet) and <strong>manifest.csv</strong> (one row per item).</li>
+        <li>Put every photo in the same folder (or in a sub-folder such as <code>images</code>). Name each photo in the CSV files, for example <code>drill.jpg</code>. Upper and lower case do not matter.</li>
+        <li>Zip the whole folder. Windows: right-click the folder, then <em>Send to</em> &rarr; <em>Compressed (zipped) folder</em>. Mac: right-click it, then <em>Compress</em>.</li>
+        <li>Upload the ZIP here. Nothing is saved yet: check the list, fix any problems the page points out, then press <em>Import</em>.</li>
+      </ol>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">
+        Each pallet's photo list uses <code>;</code> between names (the first one is the main photo). Items are matched to their pallet by the lot number.
+        The price is worked out for each item from its unit MSRP, so the buyer can see how the pallet price comes about.
+      </p>
+    </div>
+
+    <div class="space-y-2">
+      <h3 class="font-label-lg text-label-lg font-bold text-primary">Download the templates</h3>
+      <div class="flex flex-wrap gap-3">
+        <a class="<%= ui.btnOutline %>" href="<%= base %>/import/template/pallets.csv">pallets.csv template</a>
+        <a class="<%= ui.btnOutline %>" href="<%= base %>/import/template/manifest.csv">manifest.csv template</a>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 font-body-sm text-body-sm">
+      <div>
+        <h3 class="font-label-lg text-label-lg font-bold text-primary mb-2">pallets.csv columns</h3>
+        <p><strong>Required:</strong> lotNumber and photos. Nothing else is needed: a pallet with only a lot number and a photo is imported and shown, and you add the rest later in the Controller's Room.</p>
+        <p class="mt-2"><strong>Optional:</strong> division (category), title, shortTitle, conditionLabel, units, msrp, price, location, action (create or update; default create), kind (pallet or truckload), conditionTone (amber, green or blue), conditionGroup (overstock, returns or truckload), pallets (default 1), ribbon, flash (yes or no), featured (yes or no), stock (default 1), minOrder (default 1), video</p>
+        <p class="mt-2 text-on-surface-variant">Category can be the slug (for example <code>tools-hardware</code>) or the name (<code>Tools &amp; Hardware</code>). Prices can be typed as 1490 or $1,490.50.</p>
+      </div>
+      <div>
+        <h3 class="font-label-lg text-label-lg font-bold text-primary mb-2">manifest.csv columns</h3>
+        <p><strong>Required:</strong> lotNumber, upc, description, condition, msrp (the unit MSRP)</p>
+        <p class="mt-2"><strong>Optional:</strong> quantity (how many units of that item; empty means 1), photo (the picture of the item)</p>
+        <p class="mt-2 text-on-surface-variant">Rows with the same UPC, description, condition and price are added together, so you can list each item once with its quantity.</p>
+      </div>
+    </div>
+
+    <form method="post" action="<%= base %>/import" enctype="multipart/form-data" class="space-y-3 border-t border-border-grid pt-6" data-confirm="Check this ZIP file? Nothing is saved until you press Import on the next page." data-confirm-button="Yes, check it">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <label for="bundle" class="<%= ui.label %>">The ZIP file of your folder</label>
+      <input id="bundle" name="bundle" type="file" accept=".zip,application/zip,application/x-zip-compressed" required class="<%= ui.input %>" />
+      <label class="flex items-start gap-2 p-3 rounded border border-error/40 bg-error-container text-on-error-container font-label-md text-label-md">
+        <input type="checkbox" name="replaceAll" class="mt-1 accent-secondary" />
+        <span><strong>Replace all pallets.</strong> First delete every pallet that is in the store now (with its photos and item list), then add the pallets of this folder. Past orders are kept. You will be shown how many will be deleted before you confirm.</span>
+      </label>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Up to <%= Math.round(limits.zipBytes / 1024 / 1024) %> MB, <%= limits.pallets %> pallets, and <%= limits.entries %> files. Photos up to 12 MB each.</p>
+      <button type="submit" class="<%= ui.btnGold %>">Check the folder</button>
+    </form>
+  </section>
+
+  <aside class="<%= ui.panel %> p-5 space-y-3">
+    <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Recent imports</h2>
+    <% if (recent.length === 0) { %><p class="font-body-sm text-body-sm text-on-surface-variant">None yet.</p><% } %>
+    <ul class="space-y-3">
+      <% for (const job of recent) { %>
+        <li class="font-body-sm text-body-sm border-b border-border-grid/60 pb-3">
+          <a href="<%= base %>/import/<%= job.id %>" class="font-bold text-secondary hover:underline break-all"><%= job.file_name %></a>
+          <div class="flex flex-wrap items-center gap-2 mt-1">
+            <span class="<%= chip(job.status === 'committed' ? 'sent' : job.status === 'failed' ? 'failed' : job.status === 'ready' ? 'amber' : 'grey') %>"><%= job.status %></span>
+            <span class="text-on-surface-variant"><%= whenMs(job.created_at) %></span>
+          </div>
+          <p class="text-on-surface-variant"><%= job.summary.pallets %> pallet(s), <%= job.summary.items %> item(s)</p>
+        </li>
+      <% } %>
+    </ul>
+  </aside>
+</div>

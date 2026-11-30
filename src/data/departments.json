@@ -1,0 +1,73 @@
+[
+  {
+    "slug": "all-pallet-lots",
+    "label": "All Pallet Lots",
+    "path": "/pallet-lots",
+    "filter": {}
+  },
+  {
+    "slug": "truckloads",
+    "label": "Truckloads",
+    "path": "/truckloads",
+    "filter": {
+      "divisions": [
+        "truckloads"
+      ]
+    }
+  },
+  {
+    "slug": "electronics-and-tools",
+    "label": "Electronics & Tools",
+    "path": "/electronics-and-tools",
+    "filter": {
+      "divisions": [
+        "tools-hardware",
+        "consumer-tech"
+      ]
+    }
+  },
+  {
+    "slug": "home-and-small-appliances",
+    "label": "Home & Small Appliances",
+    "path": "/home-and-small-appliances",
+    "filter": {
+      "divisions": [
+        "small-appliances"
+      ]
+    }
+  },
+  {
+    "slug": "target-and-big-box-overstock",
+    "label": "Target & Big Box Overstock",
+    "path": "/target-and-big-box-overstock",
+    "filter": {
+      "divisions": [
+        "target-overstock"
+      ]
+    }
+  },
+  {
+    "slug": "amazon-returns",
+    "label": "Amazon Returns",
+    "path": "/amazon-returns",
+    "filter": {
+      "divisions": [
+        "mystery-gaylords"
+      ]
+    }
+  },
+  {
+    "slug": "daily-flash-liquidation",
+    "label": "Daily Flash Liquidation",
+    "path": "/daily-flash-liquidation",
+    "filter": {
+      "flash": true
+    }
+  },
+  {
+    "slug": "freight-quotes",
+    "label": "Freight Quotes",
+    "path": "/freight-quotes",
+    "filter": null
+  }
+]

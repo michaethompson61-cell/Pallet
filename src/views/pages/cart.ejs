@@ -1,0 +1,66 @@
+<section class="<%= ui.page %>">
+  <%- include('../partials/pageHeader', { heading: 'Wholesale Cart', intro: 'Pallets stay reserved for ' + site.reservationMinutes + ' minutes after your last change.' }) %>
+
+  <div id="cart-region" data-cart-region>
+    <% if (cart.isEmpty) { %>
+      <div class="<%= ui.panel %> p-10 text-center space-y-4">
+        <span aria-hidden="true" class="material-symbols-outlined text-5xl text-outline">shopping_cart</span>
+        <p class="font-headline-sm text-headline-sm text-primary font-bold">Your wholesale order is empty</p>
+        <p class="font-body-md text-body-md text-on-surface-variant">Browse live pallets or enter lot numbers on the order pad.</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <a href="/pallet-lots" class="<%= ui.btnGold %>">Browse Live Pallets</a>
+          <a href="/quick-order" class="<%= ui.btnOutline %>">Quick Manifest Order Pad</a>
+        </div>
+      </div>
+    <% } else { %>
+      <div class="<%= ui.mainWithSidebar %>">
+        <div class="lg:col-span-2 space-y-4">
+          <% for (const line of cart.lines) { %>
+            <article class="<%= ui.panel %> p-4 flex flex-col sm:flex-row gap-4">
+              <a href="<%= line.lot.url %>" class="block w-full sm:w-36 h-28 shrink-0 rounded overflow-hidden bg-surface-subtle border border-border-grid">
+                <img alt="<%= line.lot.shortTitle %>" class="w-full h-full object-cover" src="<%= imageUrl(line.lot.image, 400) %>" loading="lazy" data-fallback="/images/placeholder.svg" />
+              </a>
+              <div class="flex-1 min-w-0 space-y-2">
+                <span class="<%= ui.lotBadge %>"><%= line.lot.badgeLabel %></span>
+                <h2 class="font-headline-sm text-headline-sm text-primary font-bold leading-snug">
+                  <a href="<%= line.lot.url %>" class="hover:text-secondary transition-colors"><%= line.lot.title %></a>
+                </h2>
+                <p class="font-body-sm text-body-sm text-on-surface-variant"><%= line.lot.hasLocation ? `${line.lot.location} • ` : '' %>held for <%= line.minutesLeft %> min</p>
+                <div class="flex flex-wrap items-center gap-4 pt-1">
+                  <% if (line.lot.stock > 1) { %>
+                    <%- include('../partials/qtyStepper', { lotNumber: line.lot.lotNumber, quantity: line.quantity, min: line.lot.minOrder, max: line.lot.stock }) %>
+                  <% } else { %>
+                    <span class="font-label-md text-label-md text-on-surface-variant">Qty 1</span>
+                  <% } %>
+                  <button type="button" class="inline-flex items-center gap-1 text-error font-label-md text-label-md font-bold hover:underline" data-remove-lot="<%= line.lot.lotNumber %>">
+                    <span aria-hidden="true" class="material-symbols-outlined text-base">delete</span> Remove
+                  </button>
+                </div>
+              </div>
+              <div class="sm:text-right shrink-0">
+                <div class="font-metric-price text-metric-price text-primary font-black"><%= line.lineTotal %></div>
+                <div class="font-body-sm text-body-sm text-on-surface-variant"><%= line.lot.price %> each</div>
+              </div>
+            </article>
+          <% } %>
+        </div>
+
+        <aside class="<%= ui.panel %> p-6 space-y-4 lg:sticky lg:top-[calc(var(--header-offset)+2rem)]">
+          <h2 class="font-headline-md text-headline-md text-primary font-bold">Order Summary</h2>
+          <dl class="space-y-2 font-body-md text-body-md">
+            <div class="flex justify-between"><dt class="text-on-surface-variant">Pallets</dt><dd class="font-semibold"><%= cart.palletCount %></dd></div>
+            <div class="flex justify-between"><dt class="text-on-surface-variant">Subtotal</dt><dd class="font-semibold"><%= cart.subtotal %></dd></div>
+            <div class="flex justify-between"><dt class="text-on-surface-variant">Buyer premium (0%)</dt><dd class="font-semibold text-savings-green">$0.00</dd></div>
+            <div class="flex justify-between"><dt class="text-on-surface-variant">Freight</dt><dd class="font-semibold">Calculated at checkout</dd></div>
+            <div class="flex justify-between pt-3 border-t border-border-grid">
+              <dt class="font-label-lg text-label-lg text-primary font-bold">Total</dt>
+              <dd class="font-metric-price text-metric-price text-primary font-black"><%= cart.subtotal %></dd>
+            </div>
+          </dl>
+          <a href="/checkout" class="<%= ui.btnGold %> w-full">Proceed to Checkout</a>
+          <a href="/pallet-lots" class="<%= ui.btnOutline %> w-full">Continue Shopping</a>
+        </aside>
+      </div>
+    <% } %>
+  </div>
+</section>

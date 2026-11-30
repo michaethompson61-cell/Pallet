@@ -1,0 +1,39 @@
+<section class="<%= ui.page %>">
+  <%- include('../partials/pageHeader', { heading: 'B2B Reseller Portal', intro: 'Sign in to reserve pallets and review invoices.' }) %>
+
+  <div class="<%= ui.twoPanels %>">
+    <!-- Sign in -->
+    <form method="post" action="/reseller-account/login" class="<%= ui.panel %> p-6 space-y-4" id="sign-in" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <input type="hidden" name="returnTo" value="<%= returnTo %>" />
+      <h2 class="font-headline-md text-headline-md text-primary font-bold">Sign In</h2>
+
+      <% if (activeForm === 'login' && errors._form) { %>
+        <%- include('../partials/formError', { message: errors._form }) %>
+      <% } %>
+
+      <%- include('../partials/field', { id: 'login-email', name: 'email', label: 'Business email', type: 'email', value: activeForm === 'login' ? values.email : '', error: activeForm === 'login' ? errors.email : '', attrs: 'autocomplete="email" maxlength="254" required' }) %>
+      <%- include('../partials/field', { id: 'login-password', name: 'password', label: 'Password', type: 'password', value: '', error: activeForm === 'login' ? errors.password : '', attrs: 'autocomplete="current-password" maxlength="128" required' }) %>
+      <button type="submit" class="<%= ui.btnNavy %> w-full">Sign In</button>
+    </form>
+
+    <!-- Register -->
+    <form method="post" action="/reseller-account/register" class="<%= ui.panel %> p-6 space-y-4" id="register" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <div>
+        <span class="bg-surface-container text-on-surface font-label-sm text-label-sm font-bold px-2 py-0.5 rounded uppercase tracking-wider">B2B Reseller Program</span>
+        <h2 class="font-headline-md text-headline-md text-primary font-bold mt-2">Verified Reseller Application</h2>
+        <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">For flea market dealers, bin store owners, and online resellers.</p>
+      </div>
+
+      <% const reg = activeForm === 'register'; %>
+      <%- include('../partials/field', { id: 'register-name', name: 'fullName', label: 'Full name', value: reg ? values.fullName : '', error: reg ? errors.fullName : '', attrs: 'autocomplete="name" maxlength="100" required' }) %>
+      <%- include('../partials/field', { id: 'register-business', name: 'businessName', label: 'Business name', value: reg ? values.businessName : '', error: reg ? errors.businessName : '', attrs: 'autocomplete="organization" maxlength="120" required' }) %>
+      <%- include('../partials/field', { id: 'register-email', name: 'email', label: 'Business email', type: 'email', value: reg ? values.email : '', error: reg ? errors.email : '', attrs: 'autocomplete="email" maxlength="254" required' }) %>
+      <%- include('../partials/field', { id: 'register-phone', name: 'phone', label: 'Phone', type: 'tel', value: reg ? values.phone : '', error: reg ? errors.phone : '', attrs: 'autocomplete="tel" maxlength="20" required' }) %>
+      <%- include('../partials/field', { id: 'register-password', name: 'password', label: 'Password (10+ characters)', type: 'password', value: '', error: reg ? errors.password : '', attrs: 'autocomplete="new-password" minlength="10" maxlength="128" required' }) %>
+      <%- include('../partials/field', { id: 'register-confirm', name: 'confirmPassword', label: 'Confirm password', type: 'password', value: '', error: reg ? errors.confirmPassword : '', attrs: 'autocomplete="new-password" maxlength="128" required' }) %>
+      <button type="submit" class="<%= ui.btnGold %> w-full">Apply for B2B Account</button>
+    </form>
+  </div>
+</section>

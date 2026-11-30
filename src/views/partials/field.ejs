@@ -1,0 +1,14 @@
+<div>
+  <label for="<%= id %>" class="<%= ui.label %>"><%= label %></label>
+  <input
+    id="<%= id %>"
+    name="<%= name %>"
+    type="<%= locals.type || 'text' %>"
+    value="<%= locals.value ?? '' %>"
+    class="<%= ui.input %><%= locals.error ? ' border-error' : '' %>"
+    <%- locals.attrs || '' %>
+  />
+  <% if (locals.error) { %>
+    <p class="<%= ui.fieldError %>"><%= error %></p>
+  <% } %>
+</div>

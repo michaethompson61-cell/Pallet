@@ -1,0 +1,106 @@
+<%
+  const esc = (x) => String(x ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const pick = (form, name, fallback) => (activeForm === form && values[name] !== undefined ? values[name] : fallback);
+  const input = (form, id, name, label, fallback, { type = 'text', attrs = '', hint = '' } = {}) => `
+    <div><label for="${id}" class="${ui.label}">${label}</label>
+    <input id="${id}" name="${name}" type="${type}" value="${type === 'password' ? '' : esc(pick(form, name, fallback))}" class="${ui.input}${activeForm === form && errors[name] ? ' border-error' : ''}" ${attrs} />
+    ${hint ? `<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">${hint}</p>` : ''}
+    ${activeForm === form && errors[name] ? `<p class="${ui.fieldError}">${esc(errors[name])}</p>` : ''}</div>`;
+  const secureValue = pick('mail', 'secure', mail.secure);
+%>
+<h1 class="font-headline-lg text-headline-lg text-primary font-bold mb-6">Settings</h1>
+
+<div class="space-y-8">
+  <!-- Email -->
+  <form method="post" action="<%= base %>/settings/mail" class="<%= ui.panel %> p-6 space-y-4" novalidate data-confirm="Save the email settings? New orders will be sent with them from now on." data-confirm-button="Yes, save email settings" id="mail">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <div>
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Order emails</h2>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Where new-order emails go, and the email account that sends them. For Gmail use the Gmail address and a Google <strong>App Password</strong> (Google account &rarr; Security &rarr; 2-Step Verification &rarr; App passwords), not your normal password.</p>
+    </div>
+    <% if (activeForm === 'mail' && errors._form) { %><%- include('../partials/formError', { message: errors._form }) %><% } %>
+    <%- input('mail', 'm-notify', 'notifyTo', 'Send order emails to', mail.notifyTo, { type: 'email', attrs: 'maxlength="254" required' }) %>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <%- input('mail', 'm-host', 'host', 'Mail server', mail.host, { attrs: 'maxlength="200" required', hint: 'Gmail: smtp.gmail.com' }) %>
+      <%- input('mail', 'm-port', 'port', 'Port', mail.port, { attrs: 'inputmode="numeric" required', hint: 'Gmail: 465' }) %>
+      <div><label for="m-secure" class="<%= ui.label %>">Secure connection</label>
+        <select id="m-secure" name="secure" class="<%= ui.select %>">
+          <option value="auto" <%= secureValue === 'auto' ? 'selected' : '' %>>Automatic (recommended)</option>
+          <option value="true" <%= secureValue === 'true' ? 'selected' : '' %>>Always on (SSL)</option>
+          <option value="false" <%= secureValue === 'false' ? 'selected' : '' %>>Off / STARTTLS</option>
+        </select></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <%- input('mail', 'm-user', 'user', 'Sending account (login)', mail.user, { attrs: 'maxlength="254" autocomplete="off"', hint: 'Gmail: the full Gmail address.' }) %>
+      <div>
+        <label for="m-pass" class="<%= ui.label %>">App Password</label>
+        <input id="m-pass" name="password" type="text" value="" maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false"
+          data-secret-input data-lpignore="true" data-1p-ignore="true" data-form-type="other"
+          class="<%= ui.input %> secret-input<%= activeForm === 'mail' && errors.password ? ' border-error' : '' %>" />
+        <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          <% if (mail.hasPassword) { %>
+            A password with <strong><%= mail.passwordLength %> characters</strong> is saved for <%= mail.user || 'the account' %>.
+            <% if (mail.isGoogle && mail.passwordLength !== 16) { %><strong class="text-error">A Gmail App Password is exactly 16 letters, so this one is not an App Password.</strong><% } %>
+            Leave empty to keep it.
+          <% } else { %>No password saved yet.<% } %>
+          <% if (mail.isGoogle) { %>Gmail needs an <strong>App Password</strong> (16 letters, spaces do not matter), not the normal account password.<% } %>
+        </p>
+        <% if (activeForm === 'mail' && errors.password) { %><p class="<%= ui.fieldError %>"><%= errors.password %></p><% } %>
+      </div>
+    </div>
+    <%- input('mail', 'm-from', 'from', 'Show as sender address (optional)', mail.from, { type: 'email', attrs: 'maxlength="254"', hint: 'Leave empty to use the sending account. Gmail only allows its own address.' }) %>
+    <% if (mail.hasPassword) { %><label class="flex items-center gap-2 font-label-md text-label-md font-semibold"><input type="checkbox" name="clearPassword" class="accent-secondary" /> Remove the saved password</label><% } %>
+    <div class="flex flex-wrap items-center gap-3">
+      <button type="submit" class="<%= ui.btnGold %>">Save email settings</button>
+      <a href="<%= base %>/emails" class="<%= ui.btnOutline %>">Go to Emails (test it)</a>
+    </div>
+  </form>
+
+  <!-- Store -->
+  <form method="post" action="<%= base %>/settings/store" class="<%= ui.panel %> p-6 space-y-4" novalidate data-confirm="Save the store details? Every page of the store will show them." data-confirm-button="Yes, save store details" id="store">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Store details</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <%- input('store', 's-name', 'name', 'Store name', store.name, { attrs: 'maxlength="80" required' }) %>
+      <%- input('store', 's-tagline', 'tagline', 'Tagline', store.tagline, { attrs: 'maxlength="80" required' }) %>
+    </div>
+    <%- input('store', 's-addrname', 'addressName', 'Location name', store.addressName, { attrs: 'maxlength="100" required' }) %>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div class="col-span-2"><%- input('store', 's-street', 'street', 'Street', store.street, { attrs: 'maxlength="100" required' }) %></div>
+      <%- input('store', 's-city', 'city', 'City', store.city, { attrs: 'maxlength="60" required' }) %>
+      <div class="grid grid-cols-2 gap-2"><%- input('store', 's-state', 'state', 'State', store.state, { attrs: 'maxlength="30" required' }) %><%- input('store', 's-zip', 'zip', 'Zip', store.zip, { attrs: 'maxlength="5" inputmode="numeric" required' }) %></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <%- input('store', 's-phone', 'phoneDisplay', 'Phone', store.phoneDisplay, { type: 'tel', attrs: 'maxlength="25" required' }) %>
+      <%- input('store', 's-email', 'email', 'Public contact email', store.email, { type: 'email', attrs: 'maxlength="254" required' }) %>
+      <%- input('store', 's-hold', 'reservationMinutes', 'Cart hold time (minutes)', store.reservationMinutes, { attrs: 'inputmode="numeric" required', hint: 'How long a pallet stays reserved in a cart.' }) %>
+    </div>
+    <button type="submit" class="<%= ui.btnGold %>">Save store details</button>
+  </form>
+
+  <!-- Freight -->
+  <form method="post" action="<%= base %>/settings/freight" class="<%= ui.panel %> p-6 space-y-4" novalidate data-confirm="Save the freight rates? Checkout and the freight estimator use them immediately." data-confirm-button="Yes, save freight rates" id="freight">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <div>
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Freight rates</h2>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Amounts are in US dollars. If you change a price, also update the wording in its name (for example "+$50").</p>
+    </div>
+    <% if (activeForm === 'freight' && Object.keys(errors).length) { %><%- include('../partials/formError', { message: 'Some values are not valid. Rates and fees must be amounts like 145 or 50, and names cannot be empty.' }) %><% } %>
+    <%- input('freight', 'f-transit', 'transit', 'Transit time shown to buyers', freight.transit, { attrs: 'maxlength="60" required' }) %>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="space-y-3"><h3 class="font-label-lg text-label-lg font-bold text-primary">Shipping by number of pallets</h3>
+        <% freight.palletOptions.forEach((option, index) => { %>
+          <div class="grid grid-cols-3 gap-2"><div class="col-span-2"><label class="<%= ui.label %>" for="pl-<%= index %>">Name</label><input id="pl-<%= index %>" name="palletLabel" value="<%= esc(option.label) %>" class="<%= ui.input %>" maxlength="80" required /></div>
+          <div><label class="<%= ui.label %>" for="pr-<%= index %>">Rate ($)</label><input id="pr-<%= index %>" name="palletRate" value="<%= esc(option.rate) %>" class="<%= ui.input %>" inputmode="decimal" required /></div></div>
+        <% }) %>
+      </div>
+      <div class="space-y-3"><h3 class="font-label-lg text-label-lg font-bold text-primary">Delivery requirement fees</h3>
+        <% freight.accessOptions.forEach((option, index) => { %>
+          <div class="grid grid-cols-3 gap-2"><div class="col-span-2"><label class="<%= ui.label %>" for="al-<%= index %>">Name</label><input id="al-<%= index %>" name="accessLabel" value="<%= esc(option.label) %>" class="<%= ui.input %>" maxlength="80" required /></div>
+          <div><label class="<%= ui.label %>" for="af-<%= index %>">Fee ($)</label><input id="af-<%= index %>" name="accessFee" value="<%= esc(option.fee) %>" class="<%= ui.input %>" inputmode="decimal" required /></div></div>
+        <% }) %>
+      </div>
+    </div>
+    <button type="submit" class="<%= ui.btnGold %>">Save freight rates</button>
+  </form>
+</div>

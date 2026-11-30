@@ -1,0 +1,140 @@
+<%
+  const isNew = mode === 'new';
+  const action = isNew ? `${base}/pallets` : `${base}/pallets/${lot.id}`;
+  const err = (name) => errors[name] ? `<p class="${ui.fieldError}">${errors[name].replace(/&/g, '&amp;').replace(/</g, '&lt;')}</p>` : '';
+  const val = (name) => values[name] ?? '';
+  const field = (id, name, label, attrs = '', hint = '') => `
+    <div><label for="${id}" class="${ui.label}">${label}</label>
+    <input id="${id}" name="${name}" value="${String(val(name)).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}" class="${ui.input}${errors[name] ? ' border-error' : ''}" ${attrs} />
+    ${hint ? `<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">${hint}</p>` : ''}${err(name)}</div>`;
+  const select = (id, name, label, options) => `
+    <div><label for="${id}" class="${ui.label}">${label}</label>
+    <select id="${id}" name="${name}" class="${ui.select}${errors[name] ? ' border-error' : ''}">${options.map(([v, t]) => `<option value="${v}"${val(name) === v ? ' selected' : ''}>${t}</option>`).join('')}</select>${err(name)}</div>`;
+%>
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+  <div>
+    <a href="<%= base %>/pallets" class="font-label-md text-label-md text-secondary font-bold hover:underline">&larr; All pallets</a>
+    <h1 class="font-headline-lg text-headline-lg text-primary font-bold"><%= isNew ? 'Add a pallet' : `Edit lot #${lot.lot_number}` %></h1>
+  </div>
+  <% if (!isNew) { %><a href="/lots/<%= encodeURIComponent(lot.lot_number) %>" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="<%= ui.btnOutline %>">See it on the store</a><% } %>
+</div>
+
+<% if (typeof intakeId !== 'undefined' && intakeId) { %>
+  <div class="mb-6 p-5 rounded border border-secondary/40 bg-surface-subtle space-y-2 font-body-sm text-body-sm">
+    <p class="font-bold text-primary">This pallet was read from a Facebook post. Check every field, then press Publish.</p>
+    <p class="text-on-surface-variant break-all">Source: <a class="text-secondary underline" href="<%= intakeSource %>" target="_blank" rel="noopener noreferrer"><%= intakeSource %></a></p>
+    <% if (intakeWarnings && intakeWarnings.length) { %>
+      <ul class="list-disc pl-5 text-liquidation-amber space-y-1">
+        <% for (const note of intakeWarnings) { %><li><%= note %></li><% } %>
+      </ul>
+    <% } %>
+  </div>
+<% } %>
+<% if (Object.keys(errors).length) { %>
+  <div class="mb-6 p-4 rounded border border-error/30 bg-error-container text-on-error-container font-label-md text-label-md" role="alert">Nothing was saved. Please fix the highlighted fields below. Your photos are kept.</div>
+<% } %>
+
+<form method="post" action="<%= action %>" enctype="multipart/form-data" class="space-y-6" novalidate
+  data-confirm="<%= isNew ? 'Create this pallet and put it on sale?' : `Save your changes to lot #${lot.lot_number}? Buyers will see them immediately.` %>"
+  data-confirm-button="<%= isNew ? 'Yes, create pallet' : 'Yes, save changes' %>">
+  <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+  <% if (typeof intakeId !== 'undefined' && intakeId) { %><input type="hidden" name="intakeId" value="<%= intakeId %>" /><input type="hidden" name="intakeSource" value="<%= intakeSource %>" /><% } %>
+
+  <section class="<%= ui.panel %> p-6 space-y-4">
+    <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Details</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <%- field('lot-number', 'lotNumber', 'Lot number', 'maxlength="20" required', 'Letters, digits and dashes, e.g. 4850 or FTL-7002.') %>
+      <%- select('kind', 'kind', 'Type', [['pallet', 'Pallet'], ['truckload', 'Full truckload']]) %>
+      <%- select('division', 'division', 'Category', [['', 'No category yet (Unsorted)'], ...divisions.filter((d) => d.slug !== 'unsorted').map((d) => [d.slug, d.name])]) %>
+    </div>
+    <%- field('title', 'title', 'Full title (optional)', 'maxlength="200"', 'Shown on the pallet page and in emails. Left empty, the lot number is shown instead.') %>
+    <%- field('short-title', 'shortTitle', 'Short title (optional)', 'maxlength="80"', 'Shown on pallet cards.') %>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <%- field('condition-label', 'conditionLabel', 'Condition text (optional)', 'maxlength="60"', 'e.g. Grade A Overstock & Returns. Left empty, no condition is shown.') %>
+      <%- select('condition-tone', 'conditionTone', 'Condition colour', [['amber', 'Amber'], ['green', 'Green'], ['blue', 'Blue']]) %>
+      <%- select('condition-group', 'conditionGroup', 'Condition group (for filters)', [['', 'Not set'], ['overstock', 'Overstock'], ['returns', 'Returns'], ['truckload', 'Truckload']]) %>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <%- field('units', 'units', 'Units (pieces) (optional)', 'inputmode="numeric"') %>
+      <%- field('pallets', 'pallets', 'Pallets in this lot', 'inputmode="numeric" required') %>
+      <%- field('msrp', 'msrp', 'Retail MSRP ($) (optional)', 'inputmode="decimal"') %>
+      <%- field('price', 'price', 'Your price ($) (optional)', 'inputmode="decimal"', 'Without a price the pallet is shown but cannot be ordered: buyers are asked to call.') %>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <%- field('stock', 'stock', 'In stock', 'inputmode="numeric" required', '0 hides it from sale.') %>
+      <%- field('min-order', 'minOrder', 'Minimum order', 'inputmode="numeric" required') %>
+      <div class="col-span-2"><%- field('location', 'location', 'Location (optional)', 'maxlength="80"', 'e.g. Forest City Depot Dock A') %></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <%- field('ribbon', 'ribbon', 'Ribbon text (optional)', 'maxlength="40"', 'A small banner on the card, e.g. Bin Store Favorite.') %>
+      <%- field('video', 'video', 'Video link (optional)', 'maxlength="500"', 'Only https://videos.pexels.com links work.') %>
+    </div>
+    <div class="flex flex-wrap gap-6">
+      <label class="flex items-center gap-2 font-label-md text-label-md font-semibold"><input type="checkbox" name="isFlash" class="accent-secondary" <%= val('isFlash') ? 'checked' : '' %> /> Flash liquidation deal</label>
+      <label class="flex items-center gap-2 font-label-md text-label-md font-semibold"><input type="checkbox" name="isFeatured" class="accent-secondary" <%= val('isFeatured') ? 'checked' : '' %> /> Featured on the home page</label>
+    </div>
+  </section>
+
+  <section class="<%= ui.panel %> p-6 space-y-4" data-image-manager data-max="<%= maxImages %>">
+    <div>
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Photos</h2>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">Up to <%= maxImages %> photos (JPG, PNG, WebP or GIF, 6 MB each). The photo marked <strong>Main</strong> is the one shown on cards and in emails.</p>
+    </div>
+    <% if (errors.images) { %><p class="<%= ui.fieldError %>"><%= errors.images %></p><% } %>
+
+    <ul class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3" data-image-list>
+      <% images.forEach((url, index) => { %>
+        <li class="border border-border-grid rounded p-2 space-y-2 bg-surface-subtle" data-image-item>
+          <input type="hidden" name="images" value="<%= url %>" />
+          <img src="<%= thumb(url) %>" alt="Photo <%= index + 1 %>" class="w-full h-24 object-cover rounded" data-fallback="/images/placeholder.svg" />
+          <label class="flex items-center gap-1 font-label-sm text-label-sm font-semibold"><input type="radio" name="mainImage" value="<%= url %>" class="accent-secondary" <%= index === 0 ? 'checked' : '' %> /> Main</label>
+          <button type="button" class="w-full px-2 py-1 rounded border border-error/40 text-error font-label-sm text-label-sm font-bold hover:bg-error-container" data-remove-image>Remove</button>
+        </li>
+      <% }) %>
+    </ul>
+    <p class="font-body-sm text-body-sm text-on-surface-variant <%= images.length ? 'hidden' : '' %>" data-no-images>No photos yet.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label for="newImages" class="<%= ui.label %>">Upload new photos</label>
+        <input id="newImages" type="file" name="newImages" accept="image/jpeg,image/png,image/webp,image/gif" multiple class="<%= ui.input %>" data-file-input />
+        <p class="font-body-sm text-body-sm text-error font-semibold mt-1 hidden" data-file-error></p>
+        <ul class="grid grid-cols-3 gap-2 mt-3" data-new-previews></ul>
+      </div>
+      <div>
+        <label for="imageUrls" class="<%= ui.label %>">Or paste photo links (one per line)</label>
+        <textarea id="imageUrls" name="imageUrls" rows="3" class="<%= ui.input %>" placeholder="https://images.pexels.com/photos/..."></textarea>
+        <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Only images.pexels.com and lh3.googleusercontent.com links can be shown by the store.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="<%= ui.panel %> p-6 space-y-3">
+    <div>
+      <h2 class="font-headline-sm text-headline-sm text-primary font-bold">Manifest (item list)</h2>
+      <p class="font-body-sm text-body-sm text-on-surface-variant">One item per line, in this format: <code class="bg-surface-container px-1 rounded">UPC | Description | Condition | Unit MSRP | Qty</code>. The Qty is optional (empty means 1). Saving replaces the whole manifest with what is below (up to 500 different items).</p>
+    </div>
+    <textarea name="manifest" rows="10" class="<%= ui.input %> font-mono text-body-sm<%= errors.manifest ? ' border-error' : '' %>" spellcheck="false" placeholder="885911532014 | DeWalt 20V MAX Cordless Drill Combo Kit | Overstock | 229.00"><%= manifestText %></textarea>
+    <% if (errors.manifest) { %><p class="<%= ui.fieldError %>"><%= errors.manifest %></p><% } %>
+  </section>
+
+  <div class="flex flex-wrap gap-3">
+    <button type="submit" class="<%= ui.btnGold %>"><%= typeof intakeId !== 'undefined' && intakeId ? 'Publish pallet' : isNew ? 'Create pallet' : 'Save changes' %></button>
+    <a href="<%= base %>/pallets" class="<%= ui.btnOutline %>">Cancel</a>
+  </div>
+</form>
+
+<% if (!isNew) { %>
+  <section class="<%= ui.panel %> border-error p-6 mt-8 space-y-3">
+    <h2 class="font-headline-sm text-headline-sm text-error font-bold">Delete this pallet</h2>
+    <p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+      Removes lot #<%= lot.lot_number %>, its photos and its manifest from the store for good.
+      <% if (orderCount > 0) { %>It appears in <strong><%= plural(orderCount, 'order') %></strong>; those orders keep their own copy of the lot number, title and price.<% } %>
+      To only stop selling it, set <em>In stock</em> to 0 instead.
+    </p>
+    <form method="post" action="<%= base %>/pallets/<%= lot.id %>/delete" data-confirm="Permanently delete lot #<%= lot.lot_number %> (<%= lot.short_title %>)? This cannot be undone." data-confirm-word="DELETE" data-confirm-button="Delete pallet forever">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <button type="submit" class="<%= ui.btnDanger %>">Delete pallet</button>
+    </form>
+  </section>
+<% } %>
